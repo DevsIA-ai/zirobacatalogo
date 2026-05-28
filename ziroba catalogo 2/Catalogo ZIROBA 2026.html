@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ZIROBA México — Catálogo 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --carbon: #1C1C1C;
+    --terracota: #C1440E;
+    --terracota-dark: #8E300A;
+    --crema: #F5EFE0;
+    --crema-dark: #E8DFC9;
+    --dorado: #B8860B;
+    --dorado-soft: #D4A52A;
+    --gris: #6B6560;
+    --gris-light: #9C948D;
+
+    --page-w: 8.5in;
+    --page-h: 11in;
+    --m-outer: 1.5cm;
+    --m-inner: 2cm;
+
+    --serif: 'Playfair Display', 'Times New Roman', serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  /* ---------- Reset ---------- */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #2a2a2a; font-family: var(--sans); color: var(--carbon); -webkit-font-smoothing: antialiased; }
+
+  /* ---------- Screen frame ---------- */
+  body { padding: 32px 16px 96px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+
+  .toolbar {
+    position: fixed; top: 16px; right: 16px; z-index: 100;
+    display: flex; gap: 8px;
+    background: rgba(28,28,28,.92);
+    border: 1px solid #3a3a3a;
+    padding: 8px; border-radius: 999px;
+    backdrop-filter: blur(8px);
+  }
+  .toolbar button {
+    font-family: var(--sans); font-size: 12px; font-weight: 500;
+    letter-spacing: .04em; text-transform: uppercase;
+    background: var(--terracota); color: var(--crema);
+    border: 0; padding: 10px 18px; border-radius: 999px;
+    cursor: pointer; transition: background .15s;
+  }
+  .toolbar button:hover { background: var(--dorado); color: var(--carbon); }
+  .toolbar button.ghost { background: transparent; color: var(--crema); border: 1px solid #444; }
+  .toolbar button.ghost:hover { background: #2a2a2a; color: var(--dorado); }
+
+  /* ---------- Page ---------- */
+  .page {
+    width: var(--page-w);
+    height: var(--page-h);
+    background: var(--crema);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 18px 60px rgba(0,0,0,.45);
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-of-type { page-break-after: auto; break-after: auto; }
+
+  /* ---------- Footer (recurrente) ---------- */
+  .footer {
+    position: absolute; left: var(--m-outer); right: var(--m-outer); bottom: 0.9cm;
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    align-items: center; gap: 14px;
+    font-family: var(--sans); font-size: 8.5pt; color: var(--gris);
+    letter-spacing: .04em;
+  }
+  .footer::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -10px;
+    height: 1px; background: var(--terracota);
+  }
+  .footer .f-tel { font-weight: 600; color: var(--carbon); letter-spacing: .08em; }
+  .footer .f-tel span { color: var(--terracota); }
+  .footer .f-page { font-family: var(--serif); font-size: 11pt; color: var(--carbon); font-weight: 600; letter-spacing: .02em; }
+  .footer .f-logo { justify-self: end; display: flex; align-items: center; gap: 6px; font-family: var(--serif); font-weight: 700; font-size: 9pt; color: var(--carbon); letter-spacing: .22em; }
+  .footer .f-logo .crown-mini { width: 14px; height: 10px; color: var(--dorado); }
+
+  /* ---------- Crown SVG ---------- */
+  .crown { display: inline-block; color: var(--dorado); }
+  .crown svg { display: block; width: 100%; height: 100%; }
+
+  /* ---------- PORTADA ---------- */
+  .cover {
+    background: var(--carbon);
+    color: var(--crema);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 3.5cm 2cm 3cm;
+  }
+  .cover::before {
+    /* patrón geométrico sutil tipo barro negro */
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, transparent 0 56px, rgba(184,134,11,.045) 56px 57px),
+      repeating-linear-gradient(-45deg, transparent 0 56px, rgba(184,134,11,.045) 56px 57px),
+      repeating-linear-gradient(0deg, transparent 0 110px, rgba(245,239,224,.025) 110px 111px);
+    pointer-events: none;
+  }
+  .cover-top {
+    width: 100%;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    font-family: var(--sans); font-size: 9pt; color: var(--gris-light);
+    letter-spacing: .3em; text-transform: uppercase;
+    position: relative; z-index: 2;
+  }
+  .cover-top .est { color: var(--dorado); letter-spacing: .35em; }
+
+  .cover-center {
+    margin-top: auto; margin-bottom: auto;
+    display: flex; flex-direction: column; align-items: center; gap: 0;
+    position: relative; z-index: 2;
+  }
+  .cover-crown {
+    width: 160px; height: 110px; color: var(--dorado);
+    filter: drop-shadow(0 0 28px rgba(184,134,11,.25));
+    margin-bottom: 28px;
+  }
+  .cover-wordmark {
+    font-family: var(--serif); font-weight: 900;
+    font-size: 92pt; color: var(--crema);
+    letter-spacing: .14em; line-height: 1;
+    padding-left: .14em; /* compensa kerning del último char */
+  }
+  .cover-tag {
+    margin-top: 18px;
+    font-family: var(--serif); font-style: italic; font-weight: 600;
+    font-size: 19pt; color: var(--dorado);
+    letter-spacing: .06em;
+  }
+  .cover-rule {
+    margin-top: 36px;
+    width: 90px; height: 1px; background: var(--dorado);
+  }
+  .cover-year {
+    margin-top: 30px;
+    font-family: var(--sans); font-weight: 400;
+    font-size: 11pt; color: var(--crema);
+    letter-spacing: .55em; text-transform: uppercase;
+  }
+  .cover-year strong {
+    display: block; margin-top: 8px;
+    font-family: var(--serif); font-weight: 700;
+    font-size: 36pt; color: var(--crema);
+    letter-spacing: .25em;
+  }
+
+  .cover-bottom {
+    width: 100%; margin-top: auto;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    font-family: var(--sans); font-size: 8.5pt; color: var(--gris-light);
+    letter-spacing: .2em; text-transform: uppercase;
+    position: relative; z-index: 2;
+  }
+  .cover-bottom .terracota-tag { color: var(--terracota); }
+
+  /* ---------- SEPARADOR DE CATEGORÍA ---------- */
+  .separator {
+    background: var(--terracota);
+    color: var(--crema);
+    padding: 2cm 1.5cm 3cm;
+    display: flex; flex-direction: column;
+  }
+  .separator .sep-eyebrow {
+    font-family: var(--sans); font-size: 9pt; font-weight: 500;
+    letter-spacing: .4em; text-transform: uppercase;
+    color: var(--crema); opacity: .75;
+  }
+  .separator .sep-num {
+    font-family: var(--serif); font-weight: 700;
+    font-size: 36pt; color: var(--dorado);
+    letter-spacing: .04em; line-height: 1;
+    margin-top: .6cm;
+  }
+  .separator .sep-rule {
+    margin-top: 1.2cm; width: 4cm; height: 2px;
+    background: var(--dorado);
+  }
+  .separator .sep-title {
+    font-family: var(--serif); font-weight: 800;
+    font-size: 70pt; line-height: .95;
+    color: var(--crema); letter-spacing: -.005em;
+    margin-top: auto; margin-bottom: auto;
+    max-width: 16cm;
+  }
+  .separator .sep-title em {
+    font-style: italic; font-weight: 700;
+    color: var(--dorado);
+  }
+  .separator .sep-meta {
+    display: flex; gap: 3cm; align-items: flex-end;
+    margin-top: auto;
+  }
+  .separator .sep-meta div { display: flex; flex-direction: column; gap: 4px; }
+  .separator .sep-meta .label {
+    font-family: var(--sans); font-size: 8pt; font-weight: 500;
+    letter-spacing: .3em; text-transform: uppercase; color: var(--crema); opacity: .7;
+  }
+  .separator .sep-meta .value {
+    font-family: var(--serif); font-size: 22pt; font-weight: 700; color: var(--crema);
+  }
+
+  .separator .watermark {
+    position: absolute; pointer-events: none;
+    width: 12cm; height: 8cm; opacity: .055;
+    color: var(--crema);
+  }
+  .separator .watermark.tl { top: -2cm; left: -2cm; transform: rotate(-12deg); }
+  .separator .watermark.br { bottom: -2cm; right: -2cm; transform: rotate(8deg); }
+
+  .separator .footer { color: rgba(245,239,224,.7); }
+  .separator .footer::before { background: var(--dorado); }
+  .separator .footer .f-tel,
+  .separator .footer .f-page,
+  .separator .footer .f-logo { color: var(--crema); }
+  .separator .footer .f-tel span { color: var(--dorado); }
+  .separator .footer .f-logo .crown-mini { color: var(--dorado); }
+
+  /* ---------- FICHA DE PRODUCTO ---------- */
+  .product {
+    display: grid;
+    grid-template-columns: 15% 1fr;
+  }
+  .product .strip {
+    background: var(--terracota);
+    position: relative;
+    color: var(--crema);
+    display: flex; flex-direction: column;
+    padding: 1cm .8cm;
+  }
+  .product .strip .strip-cat {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--sans); font-size: 8.5pt; font-weight: 600;
+    letter-spacing: .4em; text-transform: uppercase;
+    color: var(--crema); opacity: .85;
+    margin: auto 0;
+  }
+  .product .strip .strip-num {
+    font-family: var(--serif); font-weight: 700;
+    font-size: 14pt; color: var(--dorado);
+    letter-spacing: .08em;
+    align-self: center;
+  }
+  .product .strip .strip-rule {
+    width: 1px; height: 1.5cm; background: var(--dorado);
+    align-self: center; margin: .4cm 0;
+  }
+  .product .strip .crown-deco {
+    width: 22px; height: 16px; color: var(--dorado);
+    align-self: center; opacity: .55;
+    margin-top: auto;
+  }
+
+  .product .body {
+    padding: 1.2cm 1.5cm 2.5cm 1.5cm;
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+  .product .body .p-head {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 1cm; margin-bottom: 0;
+  }
+  .product .body .p-eyebrow {
+    font-family: var(--sans); font-size: 8.5pt; font-weight: 500;
+    color: var(--gris); letter-spacing: .35em; text-transform: uppercase;
+  }
+  .badge-code {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--carbon); color: var(--dorado);
+    font-family: var(--sans); font-weight: 700;
+    font-size: 11pt; letter-spacing: .15em;
+    padding: 8px 16px; border-radius: 999px;
+  }
+  .badge-code::before {
+    content: ""; width: 6px; height: 6px; border-radius: 999px; background: var(--dorado);
+  }
+
+  .product .p-title {
+    font-family: var(--serif); font-weight: 700;
+    font-size: 30pt; line-height: 1.05;
+    color: var(--carbon); letter-spacing: -.005em;
+    margin-top: .35cm;
+    max-width: 13cm;
+  }
+  .product .p-sub {
+    margin-top: .25cm;
+    font-family: var(--serif); font-style: italic; font-weight: 600;
+    font-size: 13pt; color: var(--terracota);
+  }
+  .product .p-rule {
+    margin-top: .5cm;
+    width: 2.5cm; height: 1px; background: var(--terracota);
+  }
+
+  .product .p-photo {
+    margin: .8cm auto .6cm;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    max-height: 9.5cm;
+    border: 1.5px dashed var(--terracota);
+    background:
+      repeating-linear-gradient(45deg, transparent 0 8px, rgba(193,68,14,.04) 8px 9px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px;
+    color: var(--gris);
+    position: relative;
+  }
+  .product .p-photo .cam {
+    width: 44px; height: 36px; color: var(--terracota); opacity: .55;
+  }
+  .product .p-photo .ph-label {
+    font-family: 'DM Sans', monospace; font-size: 8.5pt; font-weight: 500;
+    letter-spacing: .25em; text-transform: uppercase; color: var(--gris);
+  }
+  .product .p-photo .ph-name {
+    font-family: 'DM Sans', monospace; font-size: 9.5pt; font-weight: 600;
+    color: var(--carbon); letter-spacing: .08em;
+  }
+  .product .p-photo .ph-corner {
+    position: absolute; top: 8px; left: 8px;
+    font-family: 'DM Sans', monospace; font-size: 7pt; letter-spacing: .2em;
+    color: var(--terracota); opacity: .6;
+  }
+  .product .p-photo .ph-corner.r { left: auto; right: 8px; }
+
+  .product .p-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.2cm;
+    margin-top: .3cm;
+  }
+  .product .p-section h4 {
+    font-family: var(--sans); font-size: 8.5pt; font-weight: 600;
+    letter-spacing: .3em; text-transform: uppercase; color: var(--terracota);
+    margin-bottom: 10px;
+  }
+  .product .p-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .product .p-list li {
+    display: grid; grid-template-columns: 16px 1fr; gap: 10px;
+    align-items: start;
+    font-family: var(--sans); font-size: 10pt; color: var(--carbon); line-height: 1.4;
+  }
+  .product .p-list .crown-bullet {
+    width: 14px; height: 10px; color: var(--dorado);
+    margin-top: 4px;
+  }
+  .product .p-list b { font-weight: 600; color: var(--carbon); }
+
+  .product .p-master {
+    background: var(--carbon); color: var(--crema);
+    padding: 16px 20px; border-radius: 0;
+    display: grid; grid-template-columns: 1fr auto; gap: 20px;
+    align-items: center;
+  }
+  .product .p-master .lbl {
+    font-family: var(--sans); font-size: 7.5pt; font-weight: 600;
+    letter-spacing: .35em; text-transform: uppercase; color: var(--dorado);
+  }
+  .product .p-master .num {
+    font-family: var(--serif); font-size: 26pt; font-weight: 700;
+    color: var(--crema); line-height: 1; margin-top: 4px;
+  }
+  .product .p-master .unit {
+    font-family: var(--sans); font-size: 9pt; color: var(--gris-light);
+    letter-spacing: .1em; margin-top: 4px;
+  }
+  .product .p-master .box-ico {
+    width: 42px; height: 42px; color: var(--dorado); opacity: .7;
+  }
+
+  /* ---------- CONTRAPORTADA ---------- */
+  .back {
+    background: var(--carbon); color: var(--crema);
+    padding: 2.5cm 2cm 2.5cm;
+    display: flex; flex-direction: column;
+  }
+  .back::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, transparent 0 56px, rgba(184,134,11,.04) 56px 57px),
+      repeating-linear-gradient(-45deg, transparent 0 56px, rgba(184,134,11,.04) 56px 57px);
+    pointer-events: none;
+  }
+  .back-head {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; gap: 18px;
+  }
+  .back-head .crown-back { width: 48px; height: 34px; color: var(--dorado); }
+  .back-head .wm {
+    font-family: var(--serif); font-weight: 900; font-size: 26pt;
+    letter-spacing: .22em; color: var(--crema);
+  }
+
+  .back-title {
+    position: relative; z-index: 2; margin-top: 2.5cm;
+    font-family: var(--serif); font-weight: 700; font-size: 46pt; line-height: 1;
+    color: var(--crema); letter-spacing: -.005em;
+  }
+  .back-title em { font-style: italic; color: var(--dorado); font-weight: 700; }
+  .back-rule {
+    position: relative; z-index: 2;
+    margin-top: 1cm; width: 5cm; height: 1px; background: var(--terracota);
+  }
+
+  .contact-grid {
+    position: relative; z-index: 2;
+    margin-top: 1.4cm;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1cm 1.5cm;
+  }
+  .contact-item {
+    display: grid; grid-template-columns: 28px 1fr; gap: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(184,134,11,.35);
+  }
+  .contact-item .ico {
+    width: 22px; height: 22px; color: var(--dorado); margin-top: 2px;
+  }
+  .contact-item .ico-lbl {
+    font-family: var(--sans); font-size: 7.5pt; font-weight: 600;
+    letter-spacing: .35em; text-transform: uppercase; color: var(--dorado);
+    margin-bottom: 4px;
+  }
+  .contact-item .ico-val {
+    font-family: var(--sans); font-size: 10.5pt; color: var(--crema);
+    line-height: 1.45; font-weight: 400;
+  }
+  .contact-item .ico-val strong { font-weight: 600; }
+  .contact-item .ico-val .sub { display: block; font-size: 9pt; color: var(--gris-light); margin-top: 3px; }
+
+  .back-bottom {
+    position: relative; z-index: 2;
+    margin-top: auto;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    font-family: var(--sans); font-size: 8pt; color: var(--gris-light);
+    letter-spacing: .25em; text-transform: uppercase;
+  }
+  .back-bottom .terra { color: var(--terracota); }
+  .back-bottom .tag {
+    font-family: var(--serif); font-style: italic; font-weight: 600;
+    font-size: 13pt; color: var(--dorado); letter-spacing: .04em; text-transform: none;
+  }
+
+  /* ---------- PRINT ---------- */
+  @page { size: Letter portrait; margin: 0; }
+  @media print {
+    html, body { background: #fff; padding: 0; }
+    body { display: block; }
+    .toolbar { display: none !important; }
+    .page {
+      width: 8.5in; height: 11in;
+      box-shadow: none; margin: 0;
+      page-break-after: always; break-after: page;
+    }
+    .page:last-of-type { page-break-after: auto; break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="window.print()">↓ Descargar PDF</button>
+  <button class="ghost" onclick="document.querySelector('.cover').scrollIntoView({behavior:'auto',block:'start'})">Inicio</button>
+</div>
+
+<!-- ============================================================
+     SVG SYMBOLS
+============================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Corona estilizada: 3 picos, 3 joyas -->
+    <symbol id="crown" viewBox="0 0 100 70">
+      <path d="M8 24 L26 6 L42 22 L58 6 L74 22 L92 6 L94 48 L88 56 L12 56 L6 48 Z" fill="currentColor"/>
+      <rect x="6" y="56" width="88" height="6" fill="currentColor"/>
+      <circle cx="26" cy="18" r="3" fill="#1C1C1C" opacity=".25"/>
+      <circle cx="58" cy="14" r="3.5" fill="#1C1C1C" opacity=".25"/>
+      <circle cx="92" cy="18" r="3" fill="#1C1C1C" opacity=".25"/>
+    </symbol>
+    <!-- Cámara -->
+    <symbol id="cam" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="10" width="42" height="26" rx="2"/>
+      <circle cx="24" cy="23" r="8"/>
+      <circle cx="24" cy="23" r="3.5"/>
+      <path d="M16 10 L18 5 L30 5 L32 10"/>
+      <rect x="38" y="14" width="3" height="1.5"/>
+    </symbol>
+    <!-- Caja -->
+    <symbol id="box" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M24 4 L42 12 L24 20 L6 12 Z"/>
+      <path d="M6 12 V36 L24 44 V20"/>
+      <path d="M42 12 V36 L24 44"/>
+      <path d="M15 8 L33 16"/>
+    </symbol>
+    <!-- Iconos contacto -->
+    <symbol id="ic-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 4 H9 L11 9 L8.5 10.5 C9.5 13 11 14.5 13.5 15.5 L15 13 L20 15 V19 C20 19.5 19.5 20 19 20 C11 20 4 13 4 5 C4 4.5 4.5 4 5 4 Z"/>
+    </symbol>
+    <symbol id="ic-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 20 L5.5 16 C4.5 14.5 4 12.8 4 11 C4 6.6 7.6 3 12 3 C16.4 3 20 6.6 20 11 C20 15.4 16.4 19 12 19 C10.2 19 8.5 18.5 7 17.5 Z"/>
+      <path d="M9 8 C9 8 9.5 8 10 9 C10.5 10 10.8 11 10.5 11.3 C10.2 11.6 9.7 12 10 12.5 C10.5 13.5 11.5 14.5 12.5 15 C13 15.3 13.4 14.8 13.7 14.5 C14 14.2 15 14.5 16 15 C17 15.5 17 16 17 16"/>
+    </symbol>
+    <symbol id="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="14" rx="1"/>
+      <path d="M3 7 L12 13 L21 7"/>
+    </symbol>
+    <symbol id="ic-web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M3 12 H21"/>
+      <path d="M12 3 C9 6 9 18 12 21 C15 18 15 6 12 3 Z"/>
+    </symbol>
+    <symbol id="ic-fb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="2"/>
+      <path d="M14 8 H16 V5 H14 C12.5 5 11.5 6 11.5 7.5 V10 H9 V12.5 H11.5 V19 H14 V12.5 H16 L16.5 10 H14 V8.5 C14 8.2 14.2 8 14.5 8 Z"/>
+    </symbol>
+    <symbol id="ic-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22 C8 18 5 14 5 10 C5 6 8 3 12 3 C16 3 19 6 19 10 C19 14 16 18 12 22 Z"/>
+      <circle cx="12" cy="10" r="3"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============================================================
+     PORTADA
+============================================================ -->
+<section class="page cover" data-screen-label="01 · Portada">
+  <div class="cover-top">
+    <span class="est">Estab. México</span>
+    <span>Catálogo Comercial B2B</span>
+  </div>
+
+  <div class="cover-center">
+    <div class="cover-crown"><svg><use href="#crown"/></svg></div>
+    <div class="cover-wordmark">ZIROBA</div>
+    <div class="cover-tag">— La Reina del Hogar —</div>
+    <div class="cover-rule"></div>
+    <div class="cover-year">
+      Catálogo
+      <strong>2026</strong>
+    </div>
+  </div>
+
+  <div class="cover-bottom">
+    <span>Distribución Nacional</span>
+    <span class="terracota-tag">Edición Distribuidores</span>
+    <span>Vol. 01 / 26</span>
+  </div>
+</section>
+
+<!-- Pages will be injected here -->
+<div id="catalog-body"></div>
+
+<!-- ============================================================
+     CONTRAPORTADA
+============================================================ -->
+<section class="page back" data-screen-label="20 · Contraportada">
+  <div class="back-head">
+    <div class="crown-back"><svg><use href="#crown"/></svg></div>
+    <div class="wm">ZIROBA</div>
+  </div>
+
+  <h1 class="back-title">Contacto<br><em>Comercial.</em></h1>
+  <div class="back-rule"></div>
+
+  <div class="contact-grid">
+    <div class="contact-item">
+      <svg class="ico"><use href="#ic-phone"/></svg>
+      <div>
+        <div class="ico-lbl">Tel. 800 Sin Costo</div>
+        <div class="ico-val"><strong>800 19-ZIROBA</strong><span class="sub">800 19 / 94 76 22</span></div>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <svg class="ico"><use href="#ic-phone"/></svg>
+      <div>
+        <div class="ico-lbl">Oficina Corporativa</div>
+        <div class="ico-val">(+52) 55 7678 9035 · 9036<span class="sub">(+52) 55 7678 9037 · 9038</span></div>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <svg class="ico"><use href="#ic-wa"/></svg>
+      <div>
+        <div class="ico-lbl">WhatsApp Ventas</div>
+        <div class="ico-val">55 4342 7293<span class="sub">55 5076 6741 · 55 4494 0275</span></div>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <svg class="ico"><use href="#ic-mail"/></svg>
+      <div>
+        <div class="ico-lbl">Correo</div>
+        <div class="ico-val">ventas@zirobamexico.com</div>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <svg class="ico"><use href="#ic-web"/></svg>
+      <div>
+        <div class="ico-lbl">Sitio Web</div>
+        <div class="ico-val">www.zirobamexico.com</div>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <svg class="ico"><use href="#ic-fb"/></svg>
+      <div>
+        <div class="ico-lbl">Facebook</div>
+        <div class="ico-val">/ZirobaMexico</div>
+      </div>
+    </div>
+
+    <div class="contact-item" style="grid-column: 1 / -1;">
+      <svg class="ico"><use href="#ic-pin"/></svg>
+      <div>
+        <div class="ico-lbl">Domicilio Fiscal &amp; Centro de Distribución</div>
+        <div class="ico-val">Vicente Guerrero 58, Urbana Ixhuatepec,<br>Ecatepec de Morelos 55349, Estado de México.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="back-bottom">
+    <span>© 2026 Ziroba México</span>
+    <span class="tag">La Reina del Hogar</span>
+    <span class="terra">Hecho en México</span>
+  </div>
+</section>
+
+<script>
+// ============================================================
+// ZIROBA Catálogo 2026 — generación de páginas
+// ============================================================
+
+const CATEGORIES = [
+  {
+    num: "01",
+    name: "Fibras de Acero Inoxidable",
+    nameItalic: "Inoxidable",
+    eyebrow: "Categoría · Limpieza Profunda",
+    bytagline: "Brillo metálico, fuerza honesta.",
+    skuRange: "FB · FBMG · FBL",
+    skuCount: "8 SKU",
+    products: [
+      {
+        code: "FB-2", title: "Bolsa 2 Fibras",
+        sub: "Fibra de acero inoxidable",
+        features: [
+          ["Presentación", "Bolsa con 2 fibras individuales"],
+          ["Material", "100% acero inoxidable"],
+          ["Uso", "Sartenes, parrillas, ollas y baterías"],
+          ["Acabado", "Brillo metálico tradicional"]
+        ],
+        master: { qty: "350", unit: "bolsas por caja máster" }
+      },
+      {
+        code: "FB-3", title: "Bolsa 3 Fibras",
+        sub: "Triple rendimiento doméstico",
+        features: [
+          ["Presentación", "Bolsa con 3 fibras individuales"],
+          ["Material", "100% acero inoxidable"],
+          ["Uso", "Limpieza intensiva diaria"],
+          ["Ventaja", "Mayor durabilidad por unidad"]
+        ],
+        master: { qty: "180", unit: "bolsas por caja máster" }
+      },
+      {
+        code: "FBMG-1", title: "Mega Fibra · 1 pieza",
+        sub: "Formato grande, jornada larga",
+        features: [
+          ["Presentación", "1 fibra Mega de alta densidad"],
+          ["Material", "Acero inoxidable trenzado"],
+          ["Uso", "Cocinas industriales y comercios"],
+          ["Característica", "Mayor masa, mayor abrasión"]
+        ],
+        master: { qty: "190", unit: "bolsas por caja máster" }
+      },
+      {
+        code: "FBMG-2", title: "Mega Fibra · 2 piezas",
+        sub: "Doble Mega para uso constante",
+        features: [
+          ["Presentación", "Bolsa con 2 fibras Mega"],
+          ["Material", "Acero inoxidable trenzado"],
+          ["Uso", "Cocinas industriales, alto volumen"],
+          ["Ventaja", "Recambio frecuente cubierto"]
+        ],
+        master: { qty: "130", unit: "bolsas por caja máster" }
+      },
+      {
+        code: "FBL-2", title: "Blíster 2 Fibras",
+        sub: "Presentación percha autoservicio",
+        features: [
+          ["Presentación", "Blíster colgable con 2 fibras"],
+          ["Material", "100% acero inoxidable"],
+          ["Canal", "Autoservicio y abarrotes"],
+          ["Ventaja", "Display vertical, código a la vista"]
+        ],
+        master: { qty: "160", unit: "blísters por caja máster" }
+      },
+      {
+        code: "FBL-3", title: "Blíster 3 Fibras",
+        sub: "Triple paquete en percha",
+        features: [
+          ["Presentación", "Blíster colgable con 3 fibras"],
+          ["Material", "100% acero inoxidable"],
+          ["Canal", "Autoservicio y mayoreo"],
+          ["Ventaja", "Mejor precio por unidad"]
+        ],
+        master: { qty: "115", unit: "blísters por caja máster" }
+      },
+      {
+        code: "FBL-5", title: "Blíster 5 Fibras",
+        sub: "Paquete familiar de alto rotación",
+        features: [
+          ["Presentación", "Blíster colgable con 5 fibras"],
+          ["Material", "100% acero inoxidable"],
+          ["Canal", "Autoservicio y mayoreo"],
+          ["Ventaja", "Mayor margen por desplazamiento"]
+        ],
+        master: { qty: "160", unit: "blísters por caja máster" }
+      },
+      {
+        code: "FBL-12", title: "Blíster 12 Bolsas",
+        sub: "Multipack institucional",
+        features: [
+          ["Presentación", "Blíster con 12 bolsas individuales"],
+          ["Material", "100% acero inoxidable"],
+          ["Canal", "Mayoreo y distribución directa"],
+          ["Ventaja", "Reposición prolongada por compra"]
+        ],
+        master: { qty: "50", unit: "blísters por caja máster" }
+      }
+    ]
+  },
+  {
+    num: "02",
+    name: "Zacate · Toallas Exfoliantes",
+    nameItalic: "Exfoliantes",
+    eyebrow: "Categoría · Cuidado Personal",
+    bytagline: "Textura suave, espuma generosa.",
+    skuRange: "TECZ — Línea baño",
+    skuCount: "4 SKU · 4 colores",
+    products: [
+      {
+        code: "TECZ-C", title: "Toalla Exfoliante · Caja",
+        sub: "Empaque tipo caja, presentación regalo",
+        features: [
+          ["Contenido", "1 toalla exfoliante por caja"],
+          ["Composición", "60% Nailon · 40% Poliéster"],
+          ["Colores", "Amarillo · Rosa · Verde limón · Azul"],
+          ["Uso", "Baño diario, exfoliación corporal"]
+        ],
+        master: { qty: "224", unit: "cajas por caja máster" }
+      },
+      {
+        code: "TECZ-B", title: "Toalla Exfoliante · Bolsa",
+        sub: "Versión bolsa, alto desplazamiento",
+        features: [
+          ["Contenido", "1 toalla exfoliante por bolsa"],
+          ["Composición", "60% Nailon · 40% Poliéster"],
+          ["Colores", "Amarillo · Rosa · Verde limón · Azul"],
+          ["Canal", "Autoservicio y farmacia"]
+        ],
+        master: { qty: "288", unit: "bolsas por caja máster" }
+      },
+      {
+        code: "TECZ-BEC", title: "Toalla Económica · Bolsa",
+        sub: "Línea económica 100% poliéster",
+        features: [
+          ["Contenido", "1 toalla exfoliante por bolsa"],
+          ["Composición", "100% Poliéster"],
+          ["Colores", "Amarillo · Rosa · Verde limón · Azul"],
+          ["Posicionamiento", "Precio accesible, alto volumen"]
+        ],
+        master: { qty: "300", unit: "bolsas por caja máster" }
+      },
+      {
+        code: "TECZ-BEL", title: "Toalla Exfoliante · Premium",
+        sub: "Acabado elástico premium",
+        features: [
+          ["Contenido", "1 toalla exfoliante por bolsa"],
+          ["Composición", "60% Nailon · 40% Poliéster"],
+          ["Colores", "Amarillo · Rosa · Verde limón · Azul"],
+          ["Característica", "Tejido elástico, mayor durabilidad"]
+        ],
+        master: { qty: "288", unit: "bolsas por caja máster" }
+      }
+    ]
+  },
+  {
+    num: "03",
+    name: "Cotonetes de Bambú",
+    nameItalic: "Bambú",
+    eyebrow: "Categoría · Cuidado Personal",
+    bytagline: "Higiene cotidiana, fibra natural.",
+    skuRange: "Z — Línea Bambú",
+    skuCount: "3 SKU",
+    products: [
+      {
+        code: "310-Z", title: "Cotonetes de Bambú · 310",
+        sub: "Empaque estándar familiar",
+        features: [
+          ["Contenido", "310 cotonetes por paquete"],
+          ["Vara", "Bambú natural, biodegradable"],
+          ["Algodón", "100% algodón puro, doble punta"],
+          ["Uso", "Higiene personal, maquillaje, bebé"]
+        ],
+        master: { qty: "120", unit: "paquetes por caja máster" }
+      },
+      {
+        code: "410-Z", title: "Cotonetes de Bambú · 410",
+        sub: "Mayor rendimiento por paquete",
+        features: [
+          ["Contenido", "410 cotonetes por paquete"],
+          ["Vara", "Bambú natural, biodegradable"],
+          ["Algodón", "100% algodón puro, doble punta"],
+          ["Ventaja", "100 cotonetes adicionales"]
+        ],
+        master: { qty: "120", unit: "paquetes por caja máster" }
+      },
+      {
+        code: "510-Z", title: "Cotonetes de Bambú · 510",
+        sub: "Presentación máximo rendimiento",
+        features: [
+          ["Contenido", "510 cotonetes por paquete"],
+          ["Vara", "Bambú natural, biodegradable"],
+          ["Algodón", "100% algodón puro, doble punta"],
+          ["Posicionamiento", "Familia numerosa y mayoreo"]
+        ],
+        master: { qty: "120", unit: "paquetes por caja máster" }
+      }
+    ]
+  }
+];
+
+// ------------------------------------------------------------
+// Footer fragment (compartido)
+// ------------------------------------------------------------
+function footer(pageNum, totalPages) {
+  return `
+    <div class="footer">
+      <div class="f-tel">800 19<span>·</span>ZIROBA · <span>·</span> 94 76 22</div>
+      <div class="f-page">${String(pageNum).padStart(2,"0")} / ${String(totalPages).padStart(2,"0")}</div>
+      <div class="f-logo">
+        <svg class="crown-mini"><use href="#crown"/></svg>
+        ZIROBA
+      </div>
+    </div>`;
+}
+
+// ------------------------------------------------------------
+// Separador de categoría
+// ------------------------------------------------------------
+function separatorHTML(cat, pageNum, totalPages, label) {
+  const titleParts = cat.name.split(cat.nameItalic);
+  const titleHTML = titleParts.length === 2
+    ? `${titleParts[0]}<em>${cat.nameItalic}</em>${titleParts[1]}`
+    : cat.name;
+
+  return `
+  <section class="page separator" data-screen-label="${label}">
+    <div class="watermark tl"><svg viewBox="0 0 100 70"><use href="#crown"/></svg></div>
+    <div class="watermark br"><svg viewBox="0 0 100 70"><use href="#crown"/></svg></div>
+
+    <div class="sep-eyebrow">${cat.eyebrow}</div>
+    <div class="sep-num">${cat.num}</div>
+    <div class="sep-rule"></div>
+
+    <h1 class="sep-title">${titleHTML}.</h1>
+
+    <div class="sep-meta">
+      <div>
+        <span class="label">Línea</span>
+        <span class="value">${cat.skuRange}</span>
+      </div>
+      <div>
+        <span class="label">Catálogo</span>
+        <span class="value">${cat.skuCount}</span>
+      </div>
+      <div>
+        <span class="label">Posicionamiento</span>
+        <span class="value" style="font-size:13pt; max-width:9cm; line-height:1.3;">${cat.bytagline}</span>
+      </div>
+    </div>
+
+    ${footer(pageNum, totalPages)}
+  </section>`;
+}
+
+// ------------------------------------------------------------
+// Ficha de producto
+// ------------------------------------------------------------
+function productHTML(prod, cat, pageNum, totalPages, label) {
+  const featuresHTML = prod.features.map(([k, v]) => `
+    <li>
+      <svg class="crown-bullet"><use href="#crown"/></svg>
+      <span><b>${k}:</b> ${v}</span>
+    </li>`).join("");
+
+  return `
+  <section class="page product" data-screen-label="${label}">
+    <aside class="strip">
+      <div class="strip-num">${cat.num}</div>
+      <div class="strip-rule"></div>
+      <div class="strip-cat">${cat.name}</div>
+      <svg class="crown-deco"><use href="#crown"/></svg>
+    </aside>
+
+    <div class="body">
+      <div class="p-head">
+        <div>
+          <div class="p-eyebrow">Ficha de Producto</div>
+          <h2 class="p-title">${prod.title}</h2>
+          <div class="p-sub">${prod.sub}</div>
+          <div class="p-rule"></div>
+        </div>
+        <div class="badge-code">${prod.code}</div>
+      </div>
+
+      <div class="p-photo">
+        <div class="ph-corner">FOTO · 4:3</div>
+        <div class="ph-corner r">${prod.code}</div>
+        <svg class="cam"><use href="#cam"/></svg>
+        <div class="ph-label">Imagen producto</div>
+        <div class="ph-name">${prod.title}</div>
+      </div>
+
+      <div class="p-grid">
+        <div class="p-section">
+          <h4>Características</h4>
+          <ul class="p-list">${featuresHTML}</ul>
+        </div>
+        <div class="p-section">
+          <h4>Caja Máster</h4>
+          <div class="p-master">
+            <div>
+              <div class="lbl">Contenido</div>
+              <div class="num">${prod.master.qty}</div>
+              <div class="unit">${prod.master.unit}</div>
+            </div>
+            <svg class="box-ico"><use href="#box"/></svg>
+          </div>
+          <ul class="p-list" style="margin-top:14px;">
+            <li>
+              <svg class="crown-bullet"><use href="#crown"/></svg>
+              <span><b>Código SKU:</b> ${prod.code}</span>
+            </li>
+            <li>
+              <svg class="crown-bullet"><use href="#crown"/></svg>
+              <span><b>Categoría:</b> ${cat.name}</span>
+            </li>
+            <li>
+              <svg class="crown-bullet"><use href="#crown"/></svg>
+              <span><b>Origen:</b> Hecho en México</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      ${footer(pageNum, totalPages)}
+    </div>
+  </section>`;
+}
+
+// ------------------------------------------------------------
+// Render
+// ------------------------------------------------------------
+(function render() {
+  // Total: 1 portada + (1 separador + N productos) por categoría + 1 contraportada
+  let total = 2; // portada + contraportada
+  CATEGORIES.forEach(c => { total += 1 + c.products.length; });
+
+  let pageNum = 2; // página 1 es portada
+  let html = "";
+
+  CATEGORIES.forEach((cat, ci) => {
+    html += separatorHTML(cat, pageNum, total, `${String(pageNum).padStart(2,"0")} · Sep. Cat. ${cat.num}`);
+    pageNum++;
+    cat.products.forEach(prod => {
+      html += productHTML(prod, cat, pageNum, total, `${String(pageNum).padStart(2,"0")} · ${prod.code}`);
+      pageNum++;
+    });
+  });
+
+  const container = document.getElementById("catalog-body");
+  if (container) container.innerHTML = html;
+})();
+
+</script>
+</body>
+</html>

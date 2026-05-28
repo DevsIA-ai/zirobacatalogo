@@ -1,0 +1,354 @@
+/* ZIROBA Catálogo 2026 — Sistema */
+:root {
+  --teal: #2E8B7A;
+  --teal-deep: #1f6b5d;
+  --gold: #F5C518;
+  --cream: #F9F7F2;
+  --ink: #2C2C2C;
+  --muted: #7A7A7A;
+  --hair: #E5E1D8;
+
+  --cat-fibras: #1B4F72;
+  --cat-zacates: #E07B6A;
+  --cat-cotonetes: #5D8A5E;
+
+  --page-w: 816px;
+  --page-h: 1056px;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #1a1a1a;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  color: var(--ink);
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+}
+
+#root { height: 100vh; }
+
+/* Display / Body utilities */
+.f-display { font-family: 'Montserrat', sans-serif; font-weight: 900; letter-spacing: -0.02em; }
+.f-display-bold { font-family: 'Montserrat', sans-serif; font-weight: 800; letter-spacing: -0.015em; }
+.f-body { font-family: 'DM Sans', sans-serif; }
+.f-mono { font-family: 'DM Mono', 'JetBrains Mono', monospace; }
+
+/* Page chrome ----------------------------------------------------- */
+.stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a1a1a;
+}
+
+.page {
+  width: var(--page-w);
+  height: var(--page-h);
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.35), 0 8px 24px rgba(0,0,0,0.25);
+  color: var(--ink);
+}
+
+.page-inner {
+  position: absolute;
+  inset: 56px 56px 88px 56px; /* generous margins */
+}
+
+/* Footer used on interior pages */
+.page-footer {
+  position: absolute;
+  left: 56px;
+  right: 56px;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--teal);
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  font-family: 'DM Sans', sans-serif;
+}
+.page-footer .footer-logo {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  color: var(--teal);
+  letter-spacing: 0.06em;
+  font-size: 12px;
+}
+.page-footer .spacer { flex: 1; }
+
+/* Badges --------------------------------------------------------- */
+.code-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+/* Mini-crown bullet list */
+.kfeatures { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.kfeatures li {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 12px;
+  align-items: start;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.kfeatures li .crown-bullet {
+  margin-top: 2px;
+  width: 16px;
+  height: 12px;
+  display: block;
+}
+
+/* Image placeholder ---------------------------------------------- */
+.product-photo {
+  background: #efece3;
+  background-image:
+    linear-gradient(135deg, rgba(0,0,0,0.03) 0 1px, transparent 1px 8px),
+    radial-gradient(circle at 50% 45%, #f8f6ef 0%, #ece8db 100%);
+  border-radius: 8px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  overflow: hidden;
+}
+.product-photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(135deg, transparent 0 24px, rgba(0,0,0,0.025) 24px 25px);
+  pointer-events: none;
+}
+.product-photo .photo-label {
+  position: relative;
+  z-index: 1;
+  padding: 6px 10px;
+  border: 1px dashed rgba(0,0,0,0.18);
+  border-radius: 4px;
+  background: rgba(255,255,255,0.6);
+}
+
+/* Category color helpers */
+.cat-fibras { --cat: var(--cat-fibras); }
+.cat-zacates { --cat: var(--cat-zacates); }
+.cat-cotonetes { --cat: var(--cat-cotonetes); }
+
+.cat-line {
+  height: 1px;
+  background: var(--cat, var(--teal));
+  width: 100%;
+}
+
+/* Section title (used in product pages) */
+.eyebrow {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cat, var(--teal));
+}
+
+/* Cover -------------------------------------------------------- */
+.cover {
+  background: var(--teal);
+  color: var(--cream);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.cover-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.10;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,0.6) 1px, transparent 1.6px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+.cover-watermark {
+  position: absolute;
+  right: -120px;
+  bottom: -120px;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+/* Index */
+.toc-row {
+  display: grid;
+  grid-template-columns: 84px 1fr 60px 64px;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.toc-row:last-child { border-bottom: 0; }
+.toc-thumb {
+  width: 84px;
+  height: 64px;
+  border-radius: 4px;
+  background: var(--cat, #e8e3d6);
+  position: relative;
+  overflow: hidden;
+}
+.toc-thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(135deg, transparent 0 14px, rgba(255,255,255,0.18) 14px 15px);
+}
+.toc-num {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  color: var(--cat, var(--teal));
+  font-size: 22px;
+  text-align: right;
+}
+
+/* Category separator (full-bleed) */
+.cat-sep {
+  position: absolute;
+  inset: 0;
+  background: var(--cat);
+  color: white;
+  display: grid;
+  grid-template-rows: 1fr auto 1.2fr;
+  padding: 80px 64px;
+}
+.cat-sep .watermark {
+  position: absolute;
+  right: -100px;
+  top: -100px;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+/* Quality seal */
+.quality-seal {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 1.5px solid var(--teal);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--teal);
+  font-family: 'Montserrat', sans-serif;
+  text-align: center;
+  line-height: 1;
+}
+.quality-seal .qs-100 { font-weight: 900; font-size: 22px; }
+.quality-seal .qs-cal { font-weight: 700; font-size: 8px; letter-spacing: 0.18em; margin-top: 4px; }
+.quality-seal .qs-dot { width: 3px; height: 3px; background: var(--gold); border-radius: 50%; margin-top: 4px; }
+
+/* Navigation chrome */
+.nav-chrome {
+  position: fixed;
+  left: 0; right: 0; bottom: 18px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 50;
+}
+.nav-pill {
+  pointer-events: auto;
+  background: rgba(20,20,20,0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 999px;
+  padding: 8px 10px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: #f0ede4;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12.5px;
+}
+.nav-pill button {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  width: 32px; height: 32px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 16px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.nav-pill button:hover { background: rgba(255,255,255,0.08); }
+.nav-pill .nav-count { padding: 0 10px; letter-spacing: 0.04em; min-width: 80px; text-align: center; }
+
+.nav-rail {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(20,20,20,0.7);
+  backdrop-filter: blur(10px);
+  color: #f5f2eb;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.08);
+  z-index: 50;
+  font-size: 22px;
+  user-select: none;
+}
+.nav-rail:hover { background: rgba(20,20,20,0.9); }
+.nav-rail.left { left: 18px; }
+.nav-rail.right { right: 18px; }
+.nav-rail.disabled { opacity: 0.3; pointer-events: none; }
+
+.page-label {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(245,242,235,0.55);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  z-index: 50;
+}
+
+/* Spread mode */
+.spread-wrap {
+  display: flex;
+  gap: 6px;
+}
+
+/* Logo block */
+.ziroba-logo {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}

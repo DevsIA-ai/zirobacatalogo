@@ -1,0 +1,1372 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>ZIROBA — Catálogo 2026</title>
+<style>
+html,body{margin:0;padding:0;overflow:hidden;}
+#deck-viewer{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;}
+#deck-canvas{width:1440px;height:810px;position:relative;flex-shrink:0;transform-origin:center center;}
+#deck-canvas>section{display:none;position:absolute;top:0;left:0;width:1440px;height:810px;overflow:hidden;}
+#deck-canvas>section.active{display:block;}
+#deck-nav{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:rgba(0,0,0,.8);padding:6px 10px;border-radius:999px;color:#fff;font-family:system-ui,sans-serif;font-size:13px;z-index:9999;user-select:none;}
+#deck-nav button{background:none;border:none;color:#fff;cursor:pointer;padding:4px 12px;border-radius:5px;font-size:18px;line-height:1;}
+#deck-nav button:hover{background:rgba(255,255,255,.15);}
+#deck-nav button:disabled{opacity:.3;cursor:default;}
+#deck-nav-count{padding:0 8px;min-width:54px;text-align:center;}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    /* Brand palette */
+    --blue:#1A3EBD;
+    --blue-deep:#10256e;
+    --cyan:#00C8E0;
+    --magenta:#C800A1;
+    --magenta-deep:#7a0064;
+    --gold:#D4A017;
+    --gold-soft:#E8C158;
+    --red:#E8000D;
+    --red-deep:#9c0309;
+    --ink:#0c1230;
+    --paper:#fafafa;
+
+    --font-display:"Archivo Black","Archivo",system-ui,sans-serif;
+    --font-body:"Archivo",system-ui,sans-serif;
+    --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+
+  html,body{margin:0;background:#000;}
+
+  /* ---------- Slide base ---------- */
+  .slide{
+    width:1440px;height:810px;
+    font-family:var(--font-body);
+    color:var(--ink);
+    overflow:hidden;
+    position:relative;
+  }
+
+  /* ---------- Logo wordmark (placeholder treatment) ---------- */
+  .logo{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--font-display);
+    letter-spacing:.02em;
+    color:var(--blue);
+    line-height:1;
+    user-select:none;
+  }
+  .logo .crown{
+    width:1.1em;height:.7em;
+    color:var(--gold);
+    flex-shrink:0;
+  }
+  .logo .mark{
+    font-size:32px;
+    display:flex;align-items:baseline;gap:2px;
+  }
+  .logo .mark sup{
+    font-size:.42em;
+    font-family:var(--font-body);
+    font-weight:700;
+    color:var(--blue);
+    transform:translateY(-.8em);
+  }
+  .logo .tag{
+    font-family:var(--font-body);
+    font-style:italic;
+    font-weight:700;
+    font-size:11px;
+    color:var(--blue);
+    letter-spacing:.05em;
+    margin-top:4px;
+  }
+  .logo-stack{display:flex;flex-direction:column;align-items:flex-start;}
+  .logo-stack .tag{margin-top:2px;}
+
+  .logo.on-dark, .logo.on-dark .mark, .logo.on-dark .mark sup, .logo.on-dark .tag{color:#fff;}
+  .logo.on-dark .crown{color:var(--gold-soft);}
+
+  .logo.lg .mark{font-size:46px;}
+  .logo.xl .mark{font-size:60px;}
+
+  /* ---------- Top corners ---------- */
+  .corner{
+    position:absolute;z-index:10;
+  }
+  .corner.tl{top:32px;left:40px;}
+  .corner.tr{top:32px;right:40px;}
+  .corner.bl{bottom:32px;left:40px;}
+  .corner.br{bottom:32px;right:40px;}
+
+  .phone-pill{
+    display:inline-flex;align-items:center;gap:10px;
+    background:#fff;color:var(--blue);
+    padding:10px 18px;border-radius:999px;
+    font-family:var(--font-display);font-size:18px;letter-spacing:.02em;
+    box-shadow:0 6px 18px rgba(0,0,0,.18);
+    border:1.5px solid rgba(26,62,189,.15);
+  }
+  .phone-pill .ico{
+    width:24px;height:24px;border-radius:50%;
+    background:var(--blue);color:#fff;display:grid;place-items:center;
+    font-size:14px;
+  }
+  .phone-pill .num{font-size:18px;}
+  .phone-pill .num em{font-style:normal;color:var(--magenta);}
+
+  /* ---------- Quality seal ---------- */
+  .seal{
+    width:118px;height:118px;border-radius:50%;
+    background:
+      radial-gradient(circle at 35% 30%, #fff5d8 0%, var(--gold-soft) 40%, var(--gold) 65%, #8a6306 100%);
+    color:var(--blue-deep);
+    display:grid;place-items:center;text-align:center;
+    box-shadow:0 8px 24px rgba(0,0,0,.25), inset 0 0 0 4px rgba(255,255,255,.35), inset 0 0 0 6px var(--gold);
+    font-family:var(--font-display);
+    transform:rotate(-8deg);
+    position:relative;
+  }
+  .seal::before{
+    content:"";position:absolute;inset:8px;border-radius:50%;
+    border:2px dashed rgba(26,62,189,.55);
+  }
+  .seal .inner{
+    position:relative;line-height:1;padding:6px;
+  }
+  .seal .big{font-size:30px;display:block;}
+  .seal .mid{font-size:11px;display:block;margin-top:2px;letter-spacing:.06em;}
+  .seal .small{font-size:9px;display:block;margin-top:4px;letter-spacing:.12em;font-family:var(--font-body);font-weight:700;}
+
+  .seal.sm{width:92px;height:92px;}
+  .seal.sm .big{font-size:24px;}
+  .seal.sm .mid{font-size:9px;}
+  .seal.sm .small{font-size:7px;}
+
+  /* ---------- Photo placeholder ---------- */
+  .ph{
+    position:relative;
+    background:
+      repeating-linear-gradient(135deg, #e9eaee 0 14px, #dfe0e6 14px 28px);
+    border:1.5px solid #b9bcc9;
+    border-radius:14px;
+    color:#3b4156;
+    overflow:hidden;
+    display:flex;flex-direction:column;
+    font-family:var(--font-mono);
+    font-size:11px;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);
+  }
+  .ph .ph-head{
+    display:flex;align-items:center;gap:8px;
+    padding:8px 10px;
+    background:rgba(255,255,255,.55);
+    border-bottom:1px solid rgba(0,0,0,.08);
+    color:#2a3045;
+    letter-spacing:.04em;
+  }
+  .ph .ph-head .cam{
+    width:18px;height:14px;border-radius:3px;background:#2a3045;
+    position:relative;flex-shrink:0;
+  }
+  .ph .ph-head .cam::before{
+    content:"";position:absolute;left:4px;top:-3px;width:7px;height:4px;border-radius:2px 2px 0 0;background:#2a3045;
+  }
+  .ph .ph-head .cam::after{
+    content:"";position:absolute;left:5px;top:3px;width:8px;height:8px;border-radius:50%;background:#dfe0e6;border:1.5px solid #2a3045;
+  }
+  .ph .ph-label{
+    padding:10px 12px;
+    line-height:1.35;
+    flex:1;
+    display:flex;align-items:center;
+    text-transform:uppercase;
+  }
+  .ph .ph-tag{
+    position:absolute;top:8px;right:10px;
+    font-family:var(--font-body);font-weight:800;font-size:10px;
+    letter-spacing:.08em;color:#fff;
+    background:rgba(0,0,0,.55);padding:3px 8px;border-radius:999px;
+  }
+
+  /* ---------- Decorative bubbles ---------- */
+  .bubbles{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+  .bubble{
+    position:absolute;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.55) 0%, rgba(255,255,255,.1) 45%, rgba(255,255,255,0) 70%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);
+  }
+
+  /* ---------- Buttons / pills / chips ---------- */
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 14px;border-radius:999px;
+    font-family:var(--font-display);font-size:13px;
+    letter-spacing:.05em;
+    background:#fff;color:var(--blue);
+  }
+
+  /* ---------- Slide title ---------- */
+  .slide-title{
+    font-family:var(--font-display);
+    font-size:64px;line-height:.95;
+    color:#fff;
+    letter-spacing:-.005em;
+  }
+  .slide-eyebrow{
+    font-family:var(--font-body);
+    font-weight:800;font-size:13px;
+    letter-spacing:.22em;text-transform:uppercase;
+    color:rgba(255,255,255,.78);
+  }
+
+  /* ---------- Code badge (iridescent) ---------- */
+  .code-badge{
+    width:128px;height:128px;border-radius:50%;
+    background:
+      conic-gradient(from 220deg, #ffd86b, #f25c8a, #8b5cf6, #2dd4ff, #ffd86b);
+    display:grid;place-items:center;
+    box-shadow:0 12px 30px rgba(0,0,0,.35), inset 0 0 0 3px rgba(255,255,255,.7);
+    color:#fff;
+    font-family:var(--font-display);
+    position:relative;
+  }
+  .code-badge::before{
+    content:"";position:absolute;inset:8px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.65) 0%, rgba(255,255,255,0) 50%);
+    pointer-events:none;
+  }
+  .code-badge .lbl{font-size:11px;font-family:var(--font-body);font-weight:800;letter-spacing:.14em;opacity:.95;}
+  .code-badge .val{font-size:34px;letter-spacing:.01em;line-height:1;margin-top:2px;}
+
+  .code-badge.sm{width:96px;height:96px;}
+  .code-badge.sm .val{font-size:26px;}
+  .code-badge.sm .lbl{font-size:9px;}
+
+  /* ---------- Info card ---------- */
+  .info-card{
+    border-radius:26px;
+    padding:22px 26px;
+    color:#fff;
+    border:1.5px solid rgba(255,255,255,.45);
+    box-shadow:0 16px 40px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.25);
+    position:relative;
+  }
+  .info-card .name{
+    font-family:var(--font-display);font-size:22px;line-height:1.05;letter-spacing:.005em;
+  }
+  .info-card .desc{
+    margin-top:10px;font-size:15px;line-height:1.4;font-weight:500;
+  }
+  .info-card .desc b{font-weight:800;}
+
+  /* ---------- "NUEVO" diagonal banner ---------- */
+  .ribbon{
+    position:absolute;
+    background:linear-gradient(90deg, #ffcc1f, #ff7a00);
+    color:#1a1a1a;
+    font-family:var(--font-display);
+    font-size:14px;letter-spacing:.12em;
+    padding:7px 30px;
+    transform:rotate(-12deg);
+    box-shadow:0 8px 20px rgba(0,0,0,.3);
+    border:2px solid #fff;
+  }
+
+  /* ---------- Helpers ---------- */
+  .stripe{position:absolute;}
+  .col{display:flex;flex-direction:column;}
+  .row{display:flex;}
+  .gap-8{gap:8px;} .gap-12{gap:12px;} .gap-16{gap:16px;} .gap-20{gap:20px;} .gap-24{gap:24px;} .gap-32{gap:32px;} .gap-40{gap:40px;}
+
+  /* Connector line svg */
+  .connector{position:absolute;pointer-events:none;}
+
+  /* Notes / footnote */
+  .footnote{
+    position:absolute;left:40px;bottom:14px;
+    font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,.55);
+    letter-spacing:.06em;text-transform:uppercase;
+  }
+  .footnote.dark{color:rgba(0,0,0,.45);}
+
+  /* Slide number */
+  .slide-no{
+    position:absolute;right:40px;bottom:14px;
+    font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,.6);
+    letter-spacing:.18em;
+  }
+  .slide-no.dark{color:rgba(0,0,0,.45);}
+</style>
+
+<!-- Reusable crown svg + small icons defined as templates via inline use -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Geometric placeholder crown (three peaks + band, original shape) -->
+    <symbol id="crown" viewBox="0 0 60 36">
+      <path d="M2 30 L8 8 L18 22 L30 4 L42 22 L52 8 L58 30 Z" fill="currentColor"/>
+      <rect x="2" y="28" width="56" height="6" rx="1.5" fill="currentColor"/>
+      <circle cx="8" cy="8" r="2.2" fill="#fff" opacity=".7"/>
+      <circle cx="30" cy="4" r="2.4" fill="#fff" opacity=".7"/>
+      <circle cx="52" cy="8" r="2.2" fill="#fff" opacity=".7"/>
+    </symbol>
+    <symbol id="phone-ico" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.5 11.5 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A18 18 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.5 11.5 0 0 0 .57 3.6 1 1 0 0 1-.25 1Z"/>
+    </symbol>
+    <symbol id="mail-ico" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 6h18v12H3z"/>
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 6l9 7 9-7"/>
+    </symbol>
+    <symbol id="chat-ico" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-5 4V6a2 2 0 0 1 2-2Z"/>
+    </symbol>
+    <symbol id="fb-ico" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M13 22v-8h3l1-4h-4V7.5c0-1.2.4-2 2.1-2H17V2.2A29 29 0 0 0 14.4 2C11.7 2 10 3.6 10 6.7V10H7v4h3v8h3Z"/>
+    </symbol>
+    <symbol id="ig-ico" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/>
+    </symbol>
+    <symbol id="tt-ico" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M14 3v10.5a3 3 0 1 1-3-3 3 3 0 0 1 1 .2V8a6 6 0 1 0 6 6V8.6a7.2 7.2 0 0 0 4 1.2V6.5a4.2 4.2 0 0 1-4-3.5Z"/>
+    </symbol>
+    <symbol id="pin-ico" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="deck-viewer"><div id="deck-canvas">
+
+<!-- =====================================================
+     SLIDE 1 — Portada
+     ===================================================== -->
+<section data-label="01 Portada">
+  <div class="slide" style="background:#000;">
+    <!-- Hero background photo placeholder -->
+    <div class="ph" style="position:absolute;inset:0;border-radius:0;border:none;">
+      <div class="ph-head" style="background:rgba(255,255,255,.7);">
+        <span class="cam"></span>FOTO HERO — 1440 × 670
+      </div>
+      <div class="ph-label" style="font-size:13px;align-items:flex-end;justify-content:flex-end;padding:24px;">
+        [FOTO HERO: Mujer sonriente en cocina moderna con delantal, brazos abiertos — foto principal de fondo]
+      </div>
+    </div>
+
+    <!-- Tint overlay for legibility on left side -->
+    <div style="position:absolute;inset:0;background:linear-gradient(90deg, rgba(26,62,189,.55) 0%, rgba(26,62,189,.18) 40%, rgba(0,0,0,0) 65%);"></div>
+
+    <!-- Top-left logo -->
+    <div class="corner tl">
+      <div class="logo on-dark logo-stack">
+        <div style="display:flex;align-items:flex-end;gap:10px;">
+          <svg class="crown"><use href="#crown"/></svg>
+          <span class="mark">ZIROBA<sup>®</sup></span>
+        </div>
+        <span class="tag">La reina del hogar</span>
+      </div>
+    </div>
+
+    <!-- Top-right phone -->
+    <div class="corner tr" style="display:flex;align-items:center;gap:18px;">
+      <div class="phone-pill">
+        <span class="ico"><svg width="14" height="14"><use href="#phone-ico"/></svg></span>
+        <span class="num">800 19-<em>ZIROBA</em> · 947622</span>
+      </div>
+    </div>
+
+    <!-- Seal -->
+    <div style="position:absolute;top:118px;right:48px;">
+      <div class="seal">
+        <div class="inner">
+          <span class="big">100%</span>
+          <span class="mid">CALIDAD</span>
+          <span class="small">SATISFACCIÓN</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center-left big title -->
+    <div style="position:absolute;left:64px;top:230px;color:#fff;max-width:760px;">
+      <div class="slide-eyebrow" style="color:#fff;">Productos de limpieza · Hogar</div>
+      <div style="font-family:var(--font-display);font-size:148px;line-height:.86;letter-spacing:-.02em;margin-top:14px;">
+        CATÁLOGO<br/><span style="color:var(--gold-soft);">2026</span>
+      </div>
+      <div style="margin-top:22px;display:flex;gap:10px;">
+        <span class="chip" style="background:var(--cyan);color:var(--blue-deep);">Fibras</span>
+        <span class="chip" style="background:var(--magenta);color:#fff;">Toallas exfoliantes</span>
+        <span class="chip" style="background:var(--gold);color:var(--blue-deep);">Cotonetes</span>
+      </div>
+    </div>
+
+    <!-- Bottom teal strip with 3 product groups -->
+    <div style="position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(180deg, var(--cyan) 0%, #00a4b8 100%);display:flex;align-items:center;padding:0 40px;gap:20px;">
+      <div style="font-family:var(--font-display);color:#fff;font-size:18px;letter-spacing:.08em;writing-mode:vertical-rl;transform:rotate(180deg);">CATEGORÍAS</div>
+      <div class="ph" style="flex:1;height:120px;">
+        <div class="ph-head"><span class="cam"></span>FOTO PRODUCTO 01</div>
+        <div class="ph-label">[Grupo de toallas exfoliantes en bolsas]</div>
+      </div>
+      <div class="ph" style="flex:1;height:120px;">
+        <div class="ph-head"><span class="cam"></span>FOTO PRODUCTO 02</div>
+        <div class="ph-label">[Fibras de acero inoxidable en bolsas]</div>
+      </div>
+      <div class="ph" style="flex:1;height:120px;">
+        <div class="ph-head"><span class="cam"></span>FOTO PRODUCTO 03</div>
+        <div class="ph-label">[Cotonetes / hisopos en frascos]</div>
+      </div>
+    </div>
+
+    <span class="slide-no" style="bottom:170px;color:#fff;">01 / 11</span>
+  </div>
+</section>
+
+<!-- =====================================================
+     SLIDE 2 — Fibra de Acero Inoxidable (presentación)
+     ===================================================== -->
+<section data-label="02 Fibra · Presentación">
+  <div class="slide" style="background:#fff;">
+    <!-- Left half lifestyle -->
+    <div class="ph" style="position:absolute;left:0;top:0;width:620px;height:810px;border-radius:0;border:none;">
+      <div class="ph-head"><span class="cam"></span>FOTO LIFESTYLE</div>
+      <div class="ph-label" style="font-size:13px;">[Mujer lavando sartén en fregadero de cocina moderna usando fibra]</div>
+    </div>
+
+    <!-- Right half purple→magenta gradient -->
+    <div style="position:absolute;left:620px;top:0;width:820px;height:810px;background:linear-gradient(140deg, #5a1488 0%, var(--magenta) 65%, #ff3fc6 100%);overflow:hidden;">
+      <!-- Soft bubbles -->
+      <div class="bubbles">
+        <div class="bubble" style="width:240px;height:240px;right:-60px;top:-50px;"></div>
+        <div class="bubble" style="width:120px;height:120px;left:60px;bottom:60px;opacity:.6;"></div>
+        <div class="bubble" style="width:70px;height:70px;left:180px;top:120px;opacity:.5;"></div>
+      </div>
+
+      <!-- Title -->
+      <div style="position:absolute;left:48px;top:120px;right:48px;color:#fff;">
+        <div class="slide-eyebrow">Categoría · 01</div>
+        <div class="slide-title" style="margin-top:10px;font-style:italic;font-size:60px;">Fibra de Acero<br/>Inoxidable</div>
+      </div>
+
+      <!-- Description -->
+      <div style="position:absolute;left:48px;top:300px;right:48px;color:#fff;font-size:18px;line-height:1.45;font-weight:500;max-width:680px;">
+        La Fibra <b>ZIROBA</b> fue creada especialmente para limpiar y remover la grasa pegada en utensilios de cocina, ollas, parrillas, asadores y más.
+      </div>
+
+      <!-- Featured product photo (cutout) -->
+      <div class="ph" style="position:absolute;left:48px;top:420px;width:230px;height:180px;background:repeating-linear-gradient(135deg,#f3f4f9 0 14px,#e7e8ee 14px 28px);">
+        <div class="ph-head"><span class="cam"></span>PRODUCTO</div>
+        <div class="ph-label">[Fibra acero suelta, cutout]</div>
+      </div>
+
+      <!-- Connector line -->
+      <svg class="connector" style="left:278px;top:480px;" width="120" height="40" viewBox="0 0 120 40">
+        <path d="M0 20 L60 20 L80 6 L120 6" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+        <circle cx="0" cy="20" r="4" fill="#fff"/>
+      </svg>
+
+      <!-- Características card -->
+      <div class="info-card" style="position:absolute;left:300px;top:420px;right:48px;background:linear-gradient(160deg, #b3a23a 0%, #7e6a14 100%);">
+        <div class="name" style="color:#fff;">CARACTERÍSTICAS</div>
+        <ul style="margin:14px 0 0;padding:0;list-style:none;color:#fff;font-size:15px;line-height:1.55;">
+          <li>· Brinda una limpieza profunda</li>
+          <li>· Remueve residuos de grasa pegada</li>
+          <li>· No se oxida</li>
+          <li>· Ofrece una máxima duración</li>
+          <li>· Resiste a la corrosión</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Logo over photo (on dark tint) -->
+    <div class="corner tl">
+      <div style="background:rgba(255,255,255,.92);padding:10px 14px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.18);">
+        <div class="logo">
+          <div style="display:flex;align-items:flex-end;gap:8px;">
+            <svg class="crown"><use href="#crown"/></svg>
+            <span class="mark" style="font-size:26px;">ZIROBA<sup>®</sup></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seal bottom-left -->
+    <div style="position:absolute;left:36px;bottom:36px;">
+      <div class="seal sm">
+        <div class="inner">
+          <span class="big">100%</span>
+          <span class="mid">CALIDAD</span>
+          <span class="small">SATISFACCIÓN</span>
+        </div>
+      </div>
+    </div>
+
+    <span class="slide-no">02 / 11</span>
+  </div>
+</section>
+
+<!-- =====================================================
+     SLIDE 3 — MEGA EN BLISTER FBL-35 / FBL-50
+     ===================================================== -->
+<section data-label="03 Mega Blister FBL-35/50">
+  <div class="slide" style="background:linear-gradient(135deg, var(--red) 0%, #b1097c 55%, var(--magenta-deep) 100%);overflow:hidden;">
+    <div class="bubbles">
+      <div class="bubble" style="width:280px;height:280px;left:-80px;top:-80px;"></div>
+      <div class="bubble" style="width:160px;height:160px;right:80px;top:60px;opacity:.55;"></div>
+      <div class="bubble" style="width:90px;height:90px;left:50%;bottom:120px;opacity:.4;"></div>
+      <div class="bubble" style="width:60px;height:60px;right:200px;bottom:60px;opacity:.5;"></div>
+    </div>
+
+    <!-- Logo -->
+    <div class="corner tl">
+      <div class="logo on-dark">
+        <div style="display:flex;align-items:flex-end;gap:8px;">
+          <svg class="crown"><use href="#crown"/></svg>
+          <span class="mark" style="font-size:26px;">ZIROBA<sup>®</sup></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Seal top-right -->
+    <div class="corner tr">
+      <div class="seal sm">
+        <div class="inner">
+          <span class="big">100%</span>
+          <span class="mid">CALIDAD</span>
+          <span class="small">SATISFACCIÓN</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Title -->
+    <div style="position:absolute;left:40px;right:40px;top:120px;text-align:center;color:#fff;">
+      <div class="slide-eyebrow" style="color:rgba(255,255,255,.8);">Línea · Mega en Blister</div>
+      <div class="slide-title" style="font-style:italic;margin-top:8px;font-size:54px;">
+        Fibra de Acero Inoxidable <span style="color:var(--gold-soft);">ZIROBA MEGA</span>
+      </div>
+    </div>
+
+    <!-- Cards -->
+    <div style="position:absolute;left:40px;right:40px;top:260px;display:grid;grid-template-columns:1fr 1fr;gap:32px;">
+      <!-- Card 1 — FBL-35 -->
+      <div style="position:relative;">
+        <div class="ph" style="height:300px;">
+          <div class="ph-head"><span class="cam"></span>DISPLAY FBL-35</div>
+          <div class="ph-label">[Display / rack de exhibición con blisters FBL-35 colgados — vista frontal]</div>
+        </div>
+        <div class="ribbon" style="left:-12px;top:-18px;">NUEVO PRODUCTO</div>
+        <div style="position:absolute;right:-22px;top:-22px;">
+          <div class="code-badge">
+            <div style="text-align:center;position:relative;z-index:1;">
+              <div class="lbl">CÓDIGO</div>
+              <div class="val">FBL-35</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-card" style="margin-top:18px;background:linear-gradient(160deg,#0f8a4a 0%, #34c45f 100%);">
+          <div class="name">Fibra ZIROBA MEGA BLISTER · FBL/35</div>
+          <div class="desc">Contiene <b>18 blisters con 12 bolsas</b> de 1 fibra de acero inoxidable cada una.</div>
+        </div>
+      </div>
+
+      <!-- Card 2 — FBL-50 -->
+      <div style="position:relative;">
+        <div class="ph" style="height:300px;">
+          <div class="ph-head"><span class="cam"></span>DISPLAY FBL-50</div>
+          <div class="ph-label">[Display / rack de exhibición con blisters FBL-50 — vista frontal]</div>
+        </div>
+        <div style="position:absolute;right:-22px;top:-22px;">
+          <div class="code-badge">
+            <div style="text-align:center;position:relative;z-index:1;">
+              <div class="lbl">CÓDIGO</div>
+              <div class="val">FBL-50</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-card" style="margin-top:18px;background:linear-gradient(160deg,#d8a118 0%, #efc850 100%);color:#3a2a00;">
+          <div class="name" style="color:#3a2a00;">Fibra ZIROBA MEGA BLISTER · FBL/50</div>
+          <div class="desc">Contiene <b>18 blisters con 12 bolsas</b> de 1 fibra de acero inoxidable cada una.</div>
+        </div>
+      </div>
+    </div>
+
+    <span class="slide-no" style="color:rgba(255,255,255,.7);">03 / 11</span>
+  </div>
+</section>
+
+<!-- =====================================================
+     SLIDE 4 — En Bolsa C/2 y C/3
+     ===================================================== -->
+<section data-label="04 Bolsa C/2 C/3">
+  <div class="slide" style="background:#000;overflow:hidden;">
+    <!-- Diagonal split -->
+    <div style="position:absolute;inset:0;background:linear-gradient(120deg, var(--red) 0%, var(--red-deep) 48%, var(--blue) 52%, var(--blue-deep) 100%);"></div>
+    <div class="bubbles">
+      <div class="bubble" style="width:200px;height:200px;left:120px;top:80px;opacity:.5;"></div>
+      <div class="bubble" style="width:90px;height:90px;right:240px;top:160px;opacity:.55;"></div>
+      <div class="bubble" style="width:140px;height:140px;left:540px;bottom:60px;opacity:.45;"></div>
+      <div class="bubble" style="width:70px;height:70px;right:120px;bottom:240px;opacity:.5;"></div>
+    </div>
+
+    <div class="corner tl">
+      <div class="logo on-dark">
+        <div style="display:flex;align-items:flex-end;gap:8px;">
+          <svg class="crown"><use href="#crown"/></svg>
+          <span class="mark" style="font-size:26px;">ZIROBA<sup>®</sup></span>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:absolute;left:40px;right:40px;top:120px;text-align:center;color:#fff;">
+      <div class="slide-eyebrow" style="color:rgba(255,255,255,.8);">Línea · En Bolsa</div>
+      <div class="slide-title" style="font-style:italic;margin-top:8px;font-size:54px;">
+        Fibra de Acero Inoxidable <span style="color:var(--gold-soft);">ZIROBA</span> en Bolsa
+      </div>
+    </div>
+
+    <div style="position:absolute;left:40px;right:40px;top:260px;display:grid;grid-template-columns:1fr 1fr;gap:32px;">
+      <div style="position:relative;">
+        <div class="ph" style="height:300px;">
+          <div class="ph-head"><span class="cam"></span>EMPAQUE FB-2</div>
+          <div class="ph-label">[Bolsa individual FB-2, 2 fibras, empaque amarillo/rojo]</div>
+        </div>
+        <div style="position:absolute;right:-22px;top:-22px;">
+          <div class="code-badge">
+            <div style="text-align:center;position:relative;z-index:1;">
+              <div class="lbl">CÓDIGO</div>
+              <div class="val">FB-2</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-card" style="margin-top:18px;background:linear-gradient(160deg,#8c6dff 0%, #c5b3ff 100%);color:#1a0a4a;">
+          <div class="name" style="color:#1a0a4a;">Fibra ZIROBA en Bolsa · C/2</div>
+          <div class="desc"><b>Caja máster:</b> contiene 350 bolsas con 2 fibras de acero inoxidable cada una.</div>
+        </div>
+      </div>
+
+      <div style="position:relative;">
+        <div class="ph" style="height:300px;">
+          <div class="ph-head"><span class="cam"></span>EMPAQUE FB-3</div>
+          <div class="ph-label">[Bolsa individual FB-3, 3 fibras, empaque rojo]</div>
+        </div>
+        <div style="position:absolute;right:-22px;top:-22px;">
+          <div class="code-badge">
+            <div style="text-align:center;position:relative;z-index:1;">
+              <div class="lbl">CÓDIGO</div>
+              <div class="val">FB-3</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-card" style="margin-top:18px;background:linear-gradient(160deg,#ff6a00 0%, #e8000d 100%);">
+          <div class="name">Fibra ZIROBA en Bolsa · C/3</div>
+          <div class="desc"><b>Caja máster:</b> contiene 200 bolsas con 3 fibras de acero inoxidable cada una.</div>
+        </div>
+      </div>
+    </div>
+
+    <span class="slide-no" style="color:rgba(255,255,255,.7);">04 / 11</span>
+  </div>
+</section>
+
+<!-- =====================================================
+     SLIDE 5 — Mega C/1 y C/2
+     ===================================================== -->
+<section data-label="05 Mega C/1 C/2">
+  <div class="slide" style="background:linear-gradient(135deg,#0a8a6e 0%, #14b39a 50%, var(--cyan) 100%);overflow:hidden;">
+    <div class="bubbles">
+      <div class="bubble" style="width:260px;height:260px;right:-60px;top:-60px;"></div>
+      <div class="bubble" style="width:100px;height:100px;left:140px;top:160px;opacity:.55;"></div>
+      <div class="bubble" style="width:140px;height:140px;left:520px;bottom:120px;opacity:.4;"></div>
+    </div>
+
+    <div class="corner tl">
+      <div class="logo on-dark">
+        <div style="display:flex;align-items:flex-end;gap:8px;">
+          <svg class="crown"><use href="#crown"/></svg>
+          <span class="mark" style="font-size:26px;">ZIROBA<sup>®</sup></span>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:absolute;left:40px;right:40px;top:120px;text-align:center;color:#fff;">
+      <div class="slide-eyebrow" style="color:rgba(255,255,255,.85);">Línea · Mega en Bolsa</div>
+      <div class="slide-title" style="font-style:italic;margin-top:8px;font-size:54px;">
+        Fibra de Acero Inoxidable <span style="color:var(--gold-soft);">ZIROBA MEGA</span>
+      </div>
+    </div>
+
+    <div style="position:absolute;left:40px;right:40px;top:260px;display:grid;grid-template-columns:1fr 1fr;gap:32px;">
+      <div style="position:relative;">
+        <div class="ph" style="height:300px;">
+          <div class="ph-head"><span class="cam"></span>EMPAQUE C-1</div>
+          <div class="ph-label">[Bolsa individual Mega C/1 — empaque azul claro]</div>
+        </div>
+        <div style="position:absolute;right:-22px;top:-22px;">
+          <div class="code-badge">
+            <div style="text-align:center;position:relative;z-index:1;">
+              <div class="lbl">CÓDIGO</div>
+              <div class="val">C-1</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-card" style="margin-top:18px;background:linear-gradient(160deg,#0078a6 0%, #00b9d9 100%);">
+          <div class="name">Fibra ZIROBA MEGA · C/1</div>
+          <div class="desc"><b>Caja máster:</b> contiene 200 bolsas con 1 fibra de acero inoxidable cada una.</div>
+        </div>
+      </div>
+
+      <div style="position:relative;">
+        <div class="ph" style="height:300px;">
+          <div class="ph-head"><span class="cam"></span>EMPAQUE C-2</div>
+          <div class="ph-label">[Bolsa individual Mega C/2 — empaque rojo oscuro]</div>
+        </div>
+        <div style="position:absolute;right:-22px;top:-22px;">
+          <div class="code-badge">
+            <div style="text-align:center;position:relative;z-index:1;">
+              <div class="lbl">CÓDIGO</div>
+              <div class="val">C-2</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-card" style="margin-top:18px;background:linear-gradient(160deg,#ff7a1a 0%, #c00018 100%);">
+          <div class="name">Fibra ZIROBA MEGA · C/2</div>
+          <div class="desc"><b>Caja máster:</b> contiene 140 bolsas con 3 fibras de acero inoxidable cada una.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:absolute;left:36px;bottom:36px;">
+      <div class="seal sm">
+        <div class="inner">
+          <span class="big">100%</span>
+          <span class="mid">CALIDAD</span>
+          <span class="small">SATISFACCIÓN</span>
+        </div>
+      </div>
+    </div>
+
+    <span class="slide-no" style="color:rgba(255,255,255,.75);">05 / 11</span>
+  </div>
+</section>
+
+<!-- =====================================================
+     SLIDE 6 — Blister C/2 y C/3
+     ===================================================== -->
+<section data-label="06 Blister C/2 C/3">
+  <div class="slide" style="background:linear-gradient(135deg,#ff9a00 0%, #ff5a00 55%, #c43000 100%);overflow:hidden;">
+    <div class="bubbles">
+      <div class="bubble" style="width:240px;height:240px;left:-60px;bottom:-60px;"></div>
+      <div class="bubble" style="width:120px;height:120px;right:200px;top:120px;opacity:.55;"></div>
+      <div class="bubble" style="width:80px;height:80px;left:520px;top:160px;opacity:.5;"></div>
+    </div>
+
+    <div class="corner tl">
+      <div class="logo on-dark">
+        <div style="display:flex;align-items:flex-end;gap:8px;">
+          <svg class="crown"><use href="#crown"/></svg>
+          <span class="mark" style="font-size:26px;">ZIROBA<sup>®</sup></span>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:absolute;left:40px;right:40px;top:120px;text-align:center;color:#fff;">
+      <div class="slide-eyebrow" style="color:rgba(255,255,255,.85);">Línea · En Blister</div>
+      <div class="slide-title" style="font-style:italic;margin-top:8px;font-size:54px;">
+        Fibra <span style="color:#fff;">ZIROBA</span> en Blister
+      </div>
+    </div>
+
+    <div style="position:absolute;left:40px;right:40px;top:260px;display:grid;grid-template-columns:1fr 1fr;gap:32px;">
+      <div style="position:relative;">
+        <div class="ph" style="height:300px;">
+          <div class="ph-head"><span class="cam"></span>BLISTER FBL-2</div>
+          <div class="ph-label">[Blister FBL-2, 2 fibras en blister azul/teal]</div>
+        </div>
+        <div style="position:absolute;right:-22px;top:-22px;">
+          <div class="code-badge">
+            <div style="text-align:center;position:relative;z-index:1;">
+              <div class="lbl">CÓDIGO</div>
+              <div class="val">FBL-2</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-card" style="margin-top:18px;background:linear-gradient(160deg, #1a3ebd 0%, #7a4dd6 100%);">
+          <div class="name">Fibra ZIROBA en Blister · C/2</div>
+          <div class="desc"><b>Caja máster:</b> contiene 160 bolsas con 2 fibras de acero inoxidable cada una.</div>
+        </div>
+      </div>
+
+      <div style="position:relative;">
+        <div class="ph" style="height:300px;">
+          <div class="ph-head"><span class="cam"></span>BLISTER FBL-3</div>
+          <div class="ph-label">[Blister FBL-3, 3 fibras en blister multicolor]</div>
+        </div>
+        <div style="position:absolute;right:-22px;top:-22px;">
+          <div class="code-badge">
+            <div style="text-align:center;position:relative;z-index:1;">
+              <div class="lbl">CÓDIGO</div>
+              <div class="val">FBL-3</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-card" style="margin-top:18px;background:linear-gradient(160deg, #6a1a8c 0%, #d4a017 100%);">
+          <div class="name">Fibra ZIROBA MEGA · C/3</div>
+          <div class="desc"><b>Caja máster:</b> contiene 120 bolsas con 3 fibras de acero inoxidable cada una.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:absolute;left:36px;bottom:36px;">
+      <div class="seal sm">
+        <div class="inner">
+          <span class="big">100%</span>
+          <span class="mid">CALIDAD</span>
+          <span class="small">SATISFACCIÓN</span>
+        </div>
+      </div>
+    </div>
+
+    <span class="slide-no" style="color:rgba(255,255,255,.8);">06 / 11</span>
+  </div>
+</section>
+
+<!-- =====================================================
+     SLIDE 7 — Blister C/5 y C/12
+     ===================================================== -->
+<section data-label="07 Blister C/5 C/12">
+  <div class="slide" style="background:linear-gradient(135deg, #1a0540 0%, #3a1170 45%, #8a5b00 100%);overflow:hidden;">
+    <div class="bubbles">
+      <div class="bubble" style="width:260px;height:260px;right:-80px;top:-60px;opacity:.6;"></div>
+      <div class="bubble" style="width:120px;height:120px;left:100px;top:200px;opacity:.5;"></div>
+      <div class="bubble" style="width:80px;height:80px;left:600px;bottom:140px;opacity:.45;"></div>
+    </div>
+
+    <div class="corner tl">
+      <div class="logo on-dark">
+        <div style="display:flex;align-items:flex-end;gap:8px;">
+          <svg class="crown"><use href="#crown"/></svg>
+          <span class="mark" style="font-size:26px;">ZIROBA<sup>®</sup></span>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:absolute;left:40px;right:40px;top:120px;text-align:center;color:#fff;">
+      <div class="slide-eyebrow" style="color:rgba(255,255,255,.85);">Línea · En Blister · Formatos Grandes</div>
+      <div class="slide-title" style="font-style:italic;margin-top:8px;font-size:54px;">
+        Fibra <span style="color:var(--gold-soft);">ZIROBA</span> en Blister
+      </div>
+    </div>
+
+    <div style="position:absolute;left:40px;right:40px;top:260px;display:grid;grid-template-columns:1fr 1fr;gap:32px;">
+      <div style="position:relative;">
+        <div class="ph" style="height:300px;">
+          <div class="ph-head"><span class="cam"></span>BLISTER C/5</div>
+          <div class="ph-label">[Blister FBL-2, 5 fibras — empaque azul/naranja]</div>
+        </div>
+        <div style="position:absolute;right:-22px;top:-22px;">
+          <div class="code-badge">
+            <div style="text-align:center;position:relative;z-index:1;">
+              <div class="lbl">CÓDIGO</div>
+              <div class="val">FBL-2</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-card" style="margin-top:18px;background:linear-gradient(160deg, #0e8a5a 0%, #14b39a 100%);">
+          <div class="name">Fibra ZIROBA en Blister · C/5</div>
+          <div class="desc"><b>Caja máster:</b> contiene 160 blisters con 5 fibras de acero inoxidable cada una.</div>
+        </div>
+      </div>
+
+      <div style="position:relative;">
+        <div class="ph" style="height:300px;">
+          <div class="ph-head"><span class="cam"></span>TIRA C/12</div>
+          <div class="ph-label">[Tira / display de 12 blisters MEGA C/12 — formato colgante]</div>
+        </div>
+        <div style="position:absolute;right:-22px;top:-22px;">
+          <div class="code-badge">
+            <div style="text-align:center;position:relative;z-index:1;">
+              <div class="lbl">CÓDIGO</div>
+              <div class="val">FBL-3</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-card" style="margin-top:18px;background:linear-gradient(160deg, #ff3fc6 0%, #6a1a8c 100%);">
+          <div class="name">Fibra ZIROBA MEGA · C/12</div>
+          <div class="desc"><b>Caja máster:</b> contiene 50 blisters con 12 bolsas de 1 fibra de acero inoxidable cada una.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:absolute;left:36px;bottom:36px;">
+      <div class="seal sm">
+        <div class="inner">
+          <span class="big">100%</span>
+          <span class="mid">CALIDAD</span>
+          <span class="small">SATISFACCIÓN</span>
+        </div>
+      </div>
+    </div>
+
+    <span class="slide-no" style="color:rgba(255,255,255,.75);">07 / 11</span>
+  </div>
+</section>
+
+<!-- =====================================================
+     SLIDE 8 — Toalla Exfoliante (con producto)
+     ===================================================== -->
+<section data-label="08 Toalla Exfoliante">
+  <div class="slide" style="background:linear-gradient(160deg,#e6fbff 0%, #b6ecf5 60%, #82d6e4 100%);overflow:hidden;">
+    <!-- Subtle tile texture -->
+    <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.18;" aria-hidden="true">
+      <defs>
+        <pattern id="tile" width="80" height="80" patternUnits="userSpaceOnUse">
+          <rect width="80" height="80" fill="none"/>
+          <path d="M0 80 L80 80 M80 0 L80 80" stroke="#0c4b56" stroke-width="0.7"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#tile)"/>
+    </svg>
+
+    <div class="corner tl">
+      <div class="logo">
+        <div style="display:flex;align-items:flex-end;gap:8px;">
+          <svg class="crown"><use href="#crown"/></svg>
+          <span class="mark" style="font-size:26px;">ZIROBA<sup>®</sup></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Title top-right -->
+    <div style="position:absolute;right:40px;top:40px;width:560px;text-align:right;">
+      <div class="slide-eyebrow" style="color:var(--blue-deep);">Categoría · 02 · Cuidado Corporal</div>
+      <div class="slide-title" style="color:var(--blue-deep);margin-top:8px;font-size:46px;font-style:italic;line-height:1;">
+        Toalla Exfoliante<br/>Corporal <span style="color:var(--magenta);">ZIROBA</span>
+      </div>
+    </div>
+
+    <!-- Left: lifestyle photo -->
+    <div class="ph" style="position:absolute;left:40px;top:170px;width:380px;height:500px;">
+      <div class="ph-head"><span class="cam"></span>LIFESTYLE</div>
+      <div class="ph-label">[Mujer con cabello mojado usando toalla exfoliante rosa en hombro/espalda — baño]</div>
+    </div>
+
+    <!-- Center: product fan -->
+    <div class="ph" style="position:absolute;left:450px;top:170px;width:340px;height:280px;">
+      <div class="ph-head"><span class="cam"></span>FAN DE PRODUCTO</div>
+      <div class="ph-label">[Abanico de 5 toallas exfoliantes: amarillo, rosa, verde, rosa oscuro, azul]</div>
+    </div>
+
+    <!-- Connector to characteristics card -->
+    <svg class="connector" style="left:790px;top:300px;" width="60" height="60">
+      <path d="M0 30 L40 30 L60 12" stroke="var(--blue);" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+      <circle cx="0" cy="30" r="4" fill="var(--blue);"/>
+    </svg>
+
+    <!-- Characteristics card -->
+    <div class="info-card" style="position:absolute;right:40px;top:240px;width:520px;background:linear-gradient(160deg, var(--blue) 0%, #4063e0 100%);">
+      <div class="name" style="font-size:18px;letter-spacing:.06em;">CARACTERÍSTICAS</div>
+      <ul style="margin:14px 0 0;padding:0;list-style:none;font-size:15px;line-height:1.7;">
+        <li>· Para limpieza corporal</li>
+        <li>· Recomendada en todo tipo de piel</li>
+        <li>· Ideal para áreas difíciles de alcanzar</li>
+        <li>· Remueve el exceso de células muertas en la piel</li>
+      </ul>
+    </div>
+
+    <!-- Body copy -->
+    <div style="position:absolute;left:40px;bottom:120px;width:540px;color:var(--blue-deep);font-size:15px;line-height:1.5;font-weight:500;">
+      La <b>Toalla Exfoliante Corporal ZIROBA</b> está fabricada con materiales y estándares de la más alta calidad, haciéndola ideal para todo tipo de piel.
+    </div>
+
+    <!-- Color chips -->
+    <div style="position:absolute;left:450px;top:470px;width:340px;display:flex;gap:8px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:6px;background:#fff;padding:6px 10px;border-radius:999px;font-family:var(--font-mono);font-size:10px;color:#444;letter-spacing:.04em;"><span style="width:14px;height:14px;border-radius:50%;background:#ffd744;"></span>AMARILLO</div>
+      <div style="display:flex;align-items:center;gap:6px;background:#fff;padding:6px 10px;border-radius:999px;font-family:var(--font-mono);font-size:10px;color:#444;letter-spacing:.04em;"><span style="width:14px;height:14px;border-radius:50%;background:#ff8fb1;"></span>ROSA</div>
+      <div style="display:flex;align-items:center;gap:6px;background:#fff;padding:6px 10px;border-radius:999px;font-family:var(--font-mono);font-size:10px;color:#444;letter-spacing:.04em;"><span style="width:14px;height:14px;border-radius:50%;background:#5dc97f;"></span>VERDE</div>
+      <div style="display:flex;align-items:center;gap:6px;background:#fff;padding:6px 10px;border-radius:999px;font-family:var(--font-mono);font-size:10px;color:#444;letter-spacing:.04em;"><span style="width:14px;height:14px;border-radius:50%;background:#d33670;"></span>ROSA OSC.</div>
+      <div style="display:flex;align-items:center;gap:6px;background:#fff;padding:6px 10px;border-radius:999px;font-family:var(--font-mono);font-size:10px;color:#444;letter-spacing:.04em;"><span style="width:14px;height:14px;border-radius:50%;background:#3d8ce5;"></span>AZUL</div>
+    </div>
+
+    <div style="position:absolute;right:36px;bottom:36px;">
+      <div class="seal sm">
+        <div class="inner">
+          <span class="big">100%</span>
+          <span class="mid">CALIDAD</span>
+          <span class="small">SATISFACCIÓN</span>
+        </div>
+      </div>
+    </div>
+
+    <span class="slide-no dark">08 / 11</span>
+  </div>
+</section>
+
+<!-- =====================================================
+     SLIDE 9 — Toalla Exfoliante (detalle de textura)
+     ===================================================== -->
+<section data-label="09 Toalla · Detalle">
+  <div class="slide" style="background:linear-gradient(160deg,#e6fbff 0%, #b6ecf5 60%, #82d6e4 100%);overflow:hidden;">
+    <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.18;" aria-hidden="true">
+      <rect width="100%" height="100%" fill="url(#tile)"/>
+    </svg>
+
+    <div class="corner tl">
+      <div class="logo">
+        <div style="display:flex;align-items:flex-end;gap:8px;">
+          <svg class="crown"><use href="#crown"/></svg>
+          <span class="mark" style="font-size:26px;">ZIROBA<sup>®</sup></span>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:absolute;right:40px;top:40px;width:580px;text-align:right;">
+      <div class="slide-eyebrow" style="color:var(--blue-deep);">Categoría · 02 · Detalle de fabricación</div>
+      <div class="slide-title" style="color:var(--blue-deep);margin-top:8px;font-size:46px;font-style:italic;line-height:1;">
+        Toalla Exfoliante<br/>Corporal <span style="color:var(--magenta);">ZIROBA</span>
+      </div>
+    </div>
+
+    <!-- Left: lifestyle photo -->
+    <div class="ph" style="position:absolute;left:40px;top:170px;width:380px;height:500px;">
+      <div class="ph-head"><span class="cam"></span>LIFESTYLE</div>
+      <div class="ph-label">[Misma foto de mujer usando toalla — slide 8]</div>
+    </div>
+
+    <!-- Center: closeup detail -->
+    <div class="ph" style="position:absolute;left:450px;top:170px;width:340px;height:280px;">
+      <div class="ph-head"><span class="cam"></span>DETALLE / MACRO</div>
+      <div class="ph-label">[Textura de cerca de toalla exfoliante — fibras visibles]</div>
+    </div>
+
+    <!-- Connector -->
+    <svg class="connector" style="left:790px;top:300px;" width="60" height="60">
+      <path d="M0 30 L40 30 L60 12" stroke="var(--blue);" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+      <circle cx="0" cy="30" r="4" fill="var(--blue);"/>
+    </svg>
+
+    <!-- Characteristics card -->
+    <div class="info-card" style="position:absolute;right:40px;top:240px;width:520px;background:linear-gradient(160deg, var(--blue) 0%, #4063e0 100%);">
+      <div class="name" style="font-size:18px;letter-spacing:.06em;">CARACTERÍSTICAS</div>
+      <ul style="margin:14px 0 0;padding:0;list-style:none;font-size:15px;line-height:1.7;">
+        <li>· Para limpieza corporal</li>
+        <li>· Recomendada en todo tipo de piel</li>
+        <li>· Ideal para áreas difíciles de alcanzar</li>
+        <li>· Remueve el exceso de células muertas en la piel</li>
+      </ul>
+    </div>
+
+    <!-- Specs strip -->
+    <div style="position:absolute;left:450px;top:470px;width:340px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div style="background:#fff;padding:10px 12px;border-radius:12px;">
+        <div style="font-family:var(--font-mono);font-size:10px;color:#666;letter-spacing:.08em;">MATERIAL</div>
+        <div style="font-family:var(--font-display);font-size:14px;color:var(--blue-deep);margin-top:2px;">Fibra exfoliante</div>
+      </div>
+      <div style="background:#fff;padding:10px 12px;border-radius:12px;">
+        <div style="font-family:var(--font-mono);font-size:10px;color:#666;letter-spacing:.08em;">USO</div>
+        <div style="font-family:var(--font-display);font-size:14px;color:var(--blue-deep);margin-top:2px;">Diario</div>
+      </div>
+      <div style="background:#fff;padding:10px 12px;border-radius:12px;">
+        <div style="font-family:var(--font-mono);font-size:10px;color:#666;letter-spacing:.08em;">PIEL</div>
+        <div style="font-family:var(--font-display);font-size:14px;color:var(--blue-deep);margin-top:2px;">Todo tipo</div>
+      </div>
+      <div style="background:#fff;padding:10px 12px;border-radius:12px;">
+        <div style="font-family:var(--font-mono);font-size:10px;color:#666;letter-spacing:.08em;">COLORES</div>
+        <div style="font-family:var(--font-display);font-size:14px;color:var(--blue-deep);margin-top:2px;">5 variantes</div>
+      </div>
+    </div>
+
+    <div style="position:absolute;left:40px;bottom:120px;width:540px;color:var(--blue-deep);font-size:15px;line-height:1.5;font-weight:500;">
+      La <b>Toalla Exfoliante Corporal ZIROBA</b> está fabricada con materiales y estándares de la más alta calidad, haciéndola ideal para todo tipo de piel.
+    </div>
+
+    <div style="position:absolute;right:36px;bottom:36px;">
+      <div class="seal sm">
+        <div class="inner">
+          <span class="big">100%</span>
+          <span class="mid">CALIDAD</span>
+          <span class="small">SATISFACCIÓN</span>
+        </div>
+      </div>
+    </div>
+
+    <span class="slide-no dark">09 / 11</span>
+  </div>
+</section>
+
+<!-- =====================================================
+     SLIDE 10 — Cobertura nacional
+     ===================================================== -->
+<section data-label="10 Cobertura Nacional">
+  <div class="slide" style="background:linear-gradient(135deg, var(--blue-deep) 0%, var(--blue) 45%, #5e2a9c 100%);overflow:hidden;">
+    <!-- Diagonal teal swoosh -->
+    <svg style="position:absolute;inset:0;" width="1440" height="810" viewBox="0 0 1440 810" aria-hidden="true">
+      <path d="M0 740 Q 400 620 760 720 T 1440 660 L 1440 810 L 0 810 Z" fill="rgba(0,200,224,.85)"/>
+      <path d="M0 770 Q 420 660 800 750 T 1440 700 L 1440 810 L 0 810 Z" fill="rgba(0,200,224,.45)"/>
+    </svg>
+
+    <!-- Bubbles -->
+    <div class="bubbles">
+      <div class="bubble" style="width:160px;height:160px;right:120px;top:80px;opacity:.4;"></div>
+      <div class="bubble" style="width:90px;height:90px;left:200px;top:200px;opacity:.45;"></div>
+    </div>
+
+    <div class="corner tl">
+      <div class="logo on-dark">
+        <div style="display:flex;align-items:flex-end;gap:8px;">
+          <svg class="crown"><use href="#crown"/></svg>
+          <span class="mark" style="font-size:26px;">ZIROBA<sup>®</sup></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Left: map placeholder -->
+    <div class="ph" style="position:absolute;left:40px;top:120px;width:680px;height:520px;background:rgba(255,255,255,.08);border:1.5px dashed rgba(255,255,255,.4);">
+      <div class="ph-head" style="background:rgba(255,255,255,.16);color:#fff;border-bottom:1px solid rgba(255,255,255,.2);">
+        <span class="cam" style="background:#fff;"></span>ILUSTRACIÓN
+      </div>
+      <div class="ph-label" style="color:rgba(255,255,255,.85);">
+        [Mapa de México: estados multicolor, íconos de camiones y cajas, líneas radiando desde el centro]
+      </div>
+      <!-- Schematic pin dots, decorative -->
+      <svg style="position:absolute;inset:0;" viewBox="0 0 680 520" aria-hidden="true">
+        <g fill="rgba(255,255,255,.25)">
+          <circle cx="220" cy="200" r="5"/>
+          <circle cx="280" cy="240" r="5"/>
+          <circle cx="340" cy="220" r="5"/>
+          <circle cx="400" cy="270" r="5"/>
+          <circle cx="460" cy="310" r="5"/>
+          <circle cx="500" cy="350" r="5"/>
+          <circle cx="200" cy="290" r="5"/>
+          <circle cx="380" cy="340" r="5"/>
+        </g>
+        <g stroke="rgba(255,255,255,.18)" stroke-width="1" fill="none" stroke-dasharray="3 4">
+          <line x1="340" y1="260" x2="220" y2="200"/>
+          <line x1="340" y1="260" x2="280" y2="240"/>
+          <line x1="340" y1="260" x2="400" y2="270"/>
+          <line x1="340" y1="260" x2="460" y2="310"/>
+          <line x1="340" y1="260" x2="500" y2="350"/>
+          <line x1="340" y1="260" x2="200" y2="290"/>
+          <line x1="340" y1="260" x2="380" y2="340"/>
+        </g>
+        <circle cx="340" cy="260" r="9" fill="var(--gold)"/>
+        <circle cx="340" cy="260" r="14" fill="none" stroke="var(--gold)" stroke-width="1.5" opacity=".6"/>
+      </svg>
+    </div>
+
+    <!-- Right column: truck placeholder + quote -->
+    <div style="position:absolute;right:40px;top:120px;width:620px;color:#fff;">
+      <div class="ph" style="height:200px;background:rgba(255,255,255,.08);border:1.5px dashed rgba(255,255,255,.4);">
+        <div class="ph-head" style="background:rgba(255,255,255,.16);color:#fff;border-bottom:1px solid rgba(255,255,255,.2);">
+          <span class="cam" style="background:#fff;"></span>ILUSTRACIÓN 3D
+        </div>
+        <div class="ph-label" style="color:rgba(255,255,255,.85);">[Camión de reparto azul + caja de cartón con logo encima — render 3D]</div>
+      </div>
+
+      <div style="margin-top:32px;">
+        <div class="slide-eyebrow" style="color:var(--gold-soft);">Cobertura Nacional</div>
+        <div style="font-family:var(--font-display);font-size:54px;line-height:.95;margin-top:10px;font-style:italic;">
+          De nuestra casa<br/>
+          a cualquier lugar<br/>
+          <span style="color:var(--gold-soft);">de México</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Caption bottom-right (on swoosh) -->
+    <div style="position:absolute;right:40px;bottom:30px;color:#0a2a30;font-family:var(--font-body);font-style:italic;font-weight:800;font-size:18px;letter-spacing:.02em;">
+      creando hogares felices en todo México
+    </div>
+
+    <!-- KPI strip over swoosh -->
+    <div style="position:absolute;left:40px;bottom:24px;display:flex;gap:14px;">
+      <div style="background:rgba(255,255,255,.95);padding:10px 16px;border-radius:14px;color:var(--blue-deep);">
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;">ESTADOS</div>
+        <div style="font-family:var(--font-display);font-size:22px;">32</div>
+      </div>
+      <div style="background:rgba(255,255,255,.95);padding:10px 16px;border-radius:14px;color:var(--blue-deep);">
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;">DISTRIBUIDORES</div>
+        <div style="font-family:var(--font-display);font-size:22px;">+200</div>
+      </div>
+      <div style="background:rgba(255,255,255,.95);padding:10px 16px;border-radius:14px;color:var(--blue-deep);">
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;">PUNTOS DE VENTA</div>
+        <div style="font-family:var(--font-display);font-size:22px;">+15 K</div>
+      </div>
+    </div>
+
+    <span class="slide-no" style="right:40px;top:48px;color:rgba(255,255,255,.7);">10 / 11</span>
+  </div>
+</section>
+
+<!-- =====================================================
+     SLIDE 11 — ¡Ordena ahora!
+     ===================================================== -->
+<section data-label="11 Ordena Ahora">
+  <div class="slide" style="background:var(--blue);overflow:hidden;">
+    <!-- Magenta diagonal shape right side -->
+    <svg style="position:absolute;inset:0;" viewBox="0 0 1440 810" aria-hidden="true">
+      <path d="M820 0 L1440 0 L1440 810 L 600 810 Z" fill="#7a118e"/>
+      <path d="M880 0 L1440 0 L1440 810 L 660 810 Z" fill="url(#mag)"/>
+      <path d="M1100 0 L1440 0 L1440 200 Z" fill="var(--gold)" opacity=".85"/>
+      <path d="M0 720 L 1440 660 L 1440 810 L 0 810 Z" fill="rgba(0,0,0,.18)"/>
+      <defs>
+        <linearGradient id="mag" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#c800a1"/>
+          <stop offset="100%" stop-color="#5b1f8a"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- Top-left title -->
+    <div style="position:absolute;left:48px;top:120px;color:#fff;max-width:680px;">
+      <div class="slide-eyebrow">Contacto · Ventas</div>
+      <div style="font-family:var(--font-display);font-size:118px;line-height:.86;font-style:italic;letter-spacing:-.01em;margin-top:8px;">
+        ¡ORDENA<br/>
+        AHORA!
+      </div>
+      <div style="margin-top:16px;font-size:18px;font-weight:500;max-width:540px;line-height:1.45;color:rgba(255,255,255,.92);">
+        Atención personalizada para mayoristas, distribuidores y puntos de venta en todo México.
+      </div>
+    </div>
+
+    <!-- Logo top-right -->
+    <div class="corner tr">
+      <div style="background:#fff;padding:12px 18px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);">
+        <div class="logo logo-stack">
+          <div style="display:flex;align-items:flex-end;gap:10px;">
+            <svg class="crown"><use href="#crown"/></svg>
+            <span class="mark" style="font-size:30px;">ZIROBA<sup>®</sup></span>
+          </div>
+          <span class="tag">La reina del hogar</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agent illustration placeholder -->
+    <div class="ph" style="position:absolute;right:60px;top:160px;width:340px;height:380px;background:rgba(255,255,255,.08);border:1.5px dashed rgba(255,255,255,.55);">
+      <div class="ph-head" style="background:rgba(255,255,255,.18);color:#fff;border-bottom:1px solid rgba(255,255,255,.25);">
+        <span class="cam" style="background:#fff;"></span>ILUSTRACIÓN 3D
+      </div>
+      <div class="ph-label" style="color:#fff;">[Agente con audífonos naranjas, camiseta roja, tablet con logo — render 3D]</div>
+    </div>
+
+    <!-- Left dark blue contact card -->
+    <div style="position:absolute;left:48px;bottom:48px;width:520px;background:#0b1f6a;border-radius:24px;padding:24px 26px;color:#fff;box-shadow:0 18px 50px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1);">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="width:38px;height:38px;border-radius:50%;background:var(--cyan);display:grid;place-items:center;color:var(--blue-deep);">
+          <svg width="18" height="18"><use href="#phone-ico"/></svg>
+        </span>
+        <div>
+          <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;color:var(--cyan);">OFICINA</div>
+          <div style="font-family:var(--font-display);font-size:18px;">Llámanos directamente</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;font-family:var(--font-display);font-size:22px;letter-spacing:.01em;">
+        <div>(+52) 55 7678 9035</div>
+        <div>(+52) 55 7678 9036</div>
+        <div>(+52) 55 7678 9037</div>
+        <div>(+52) 55 7678 9038</div>
+      </div>
+    </div>
+
+    <!-- Social column -->
+    <div style="position:absolute;left:600px;bottom:240px;width:280px;color:#fff;display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="width:36px;height:36px;border-radius:10px;background:#fff;color:#1877f2;display:grid;place-items:center;">
+          <svg width="20" height="20"><use href="#fb-ico"/></svg>
+        </span>
+        <div>
+          <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;opacity:.75;">FACEBOOK</div>
+          <div style="font-family:var(--font-display);font-size:18px;">ZirobaMexico</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#feda77,#f58529,#dd2a7b,#8134af);color:#fff;display:grid;place-items:center;">
+          <svg width="20" height="20"><use href="#ig-ico"/></svg>
+        </span>
+        <div>
+          <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;opacity:.75;">INSTAGRAM</div>
+          <div style="font-family:var(--font-display);font-size:18px;">zirobamexico</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="width:36px;height:36px;border-radius:10px;background:#000;color:#fff;display:grid;place-items:center;">
+          <svg width="20" height="20"><use href="#tt-ico"/></svg>
+        </span>
+        <div>
+          <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;opacity:.75;">TIKTOK</div>
+          <div style="font-family:var(--font-display);font-size:18px;">Ziroba México</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA pills -->
+    <div style="position:absolute;left:600px;bottom:60px;width:540px;display:flex;flex-direction:column;gap:12px;">
+      <a href="#" style="display:flex;align-items:center;gap:14px;text-decoration:none;background:#25d366;color:#06381a;border-radius:999px;padding:14px 22px;font-family:var(--font-display);font-size:22px;box-shadow:0 12px 28px rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.6);">
+        <span style="width:36px;height:36px;border-radius:50%;background:#06381a;color:#25d366;display:grid;place-items:center;">
+          <svg width="20" height="20"><use href="#chat-ico"/></svg>
+        </span>
+        WhatsApp · (+52) 55 7858 3609
+      </a>
+      <a href="#" style="display:flex;align-items:center;gap:14px;text-decoration:none;background:var(--red);color:#fff;border-radius:999px;padding:14px 22px;font-family:var(--font-display);font-size:22px;box-shadow:0 12px 28px rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.6);">
+        <span style="width:36px;height:36px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;">
+          <svg width="20" height="20"><use href="#mail-ico"/></svg>
+        </span>
+        ventas@zirobamexico.com
+      </a>
+    </div>
+
+    <span class="slide-no" style="right:40px;bottom:14px;color:rgba(255,255,255,.7);">11 / 11</span>
+    <div class="footnote">Catálogo 2026 · v1</div>
+  </div>
+</section>
+
+</div></div>
+<div id="deck-nav">
+  <button id="deck-prev" title="Anterior (←)">&#8592;</button>
+  <span id="deck-nav-count">1 / 1</span>
+  <button id="deck-next" title="Siguiente (→)">&#8594;</button>
+</div>
+
+<script>
+(function() {
+  var canvas = document.getElementById('deck-canvas');
+  var viewer = document.getElementById('deck-viewer');
+  var slides = Array.from(canvas.children).filter(function(el) { return el.tagName === 'SECTION'; });
+  var current = 0;
+  var prevBtn = document.getElementById('deck-prev');
+  var nextBtn = document.getElementById('deck-next');
+  var countEl = document.getElementById('deck-nav-count');
+
+  function show(n) {
+    if (n < 0 || n >= slides.length) return;
+    slides[current].classList.remove('active');
+    current = n;
+    slides[current].classList.add('active');
+    countEl.textContent = (current + 1) + ' / ' + slides.length;
+    prevBtn.disabled = (current === 0);
+    nextBtn.disabled = (current === slides.length - 1);
+  }
+
+  function fit() {
+    var sw = viewer.clientWidth;
+    var sh = viewer.clientHeight;
+    var scale = Math.min(sw / 1440, sh / 810);
+    canvas.style.transform = 'scale(' + scale + ')';
+  }
+
+  show(0);
+  fit();
+  window.addEventListener('resize', fit);
+  prevBtn.addEventListener('click', function() { show(current - 1); });
+  nextBtn.addEventListener('click', function() { show(current + 1); });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') show(current + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') show(current - 1);
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+  });
+})();
+</script>
+</html>

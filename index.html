@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZIROBA · Catálogos 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #111;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      color: #f0ece4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 64px 24px 80px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .brand {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      letter-spacing: 0.12em;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .brand span {
+      color: #2E8B7A;
+    }
+
+    .subtitle {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #888;
+    }
+
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: #F5C518;
+      margin: 20px auto 0;
+      border-radius: 2px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    .card {
+      background: #1a1a1a;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #2a2a2a;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #3a3a3a;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+    }
+
+    .card-banner {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-banner-label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 2rem;
+      letter-spacing: 0.14em;
+      color: rgba(255,255,255,0.15);
+      user-select: none;
+    }
+
+    /* Each card's unique palette */
+    .card-1 .card-banner { background: linear-gradient(135deg, #1f6b5d 0%, #2E8B7A 60%, #3aac98 100%); }
+    .card-2 .card-banner { background: linear-gradient(135deg, #6b2410 0%, #C1440E 60%, #e06040 100%); }
+    .card-3 .card-banner { background: linear-gradient(135deg, #2a1010 0%, #5c1a1a 60%, #8e2828 100%); }
+    .card-4 .card-banner { background: linear-gradient(135deg, #0d1f6e 0%, #1A3EBD 60%, #00C8E0 100%); }
+
+    .card-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(0,0,0,0.3);
+      color: rgba(255,255,255,0.85);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .card-number {
+      position: absolute;
+      bottom: 12px;
+      left: 20px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 3.5rem;
+      line-height: 1;
+      color: rgba(255,255,255,0.12);
+      user-select: none;
+    }
+
+    .card-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: #888;
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .card-cta {
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #F5C518;
+      transition: gap 0.2s ease;
+    }
+
+    .card:hover .card-cta { gap: 12px; }
+
+    .card-cta svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    footer {
+      margin-top: 64px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #444;
+      letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">ZIR<span>O</span>BA</div>
+    <p class="subtitle">Catálogos comerciales · 2026</p>
+    <div class="divider"></div>
+  </header>
+
+  <div class="grid">
+
+    <a class="card card-1" href="ziroba catalogo/Catalogo Ziroba 2026.html" target="_blank">
+      <div class="card-banner">
+        <span class="card-badge">Propuesta 1</span>
+        <span class="card-number">01</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Catálogo — Verde Teal</div>
+        <p class="card-desc">Diseño moderno con tipografía geométrica. Paleta verde teal, crema y dorado. Estilo limpio y directo.</p>
+        <div class="card-cta">
+          Ver catálogo
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <a class="card card-2" href="ziroba catalogo 2/Catalogo ZIROBA 2026.html" target="_blank">
+      <div class="card-banner">
+        <span class="card-badge">Propuesta 2</span>
+        <span class="card-number">02</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Catálogo — Terracota Premium</div>
+        <p class="card-desc">Diseño premium con tipografía serif. Paleta terracota, crema y dorado oscuro. Sensación artesanal y cálida.</p>
+        <div class="card-cta">
+          Ver catálogo
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <a class="card card-3" href="ziroba catalogo 3/Catalogo ZIROBA 2026.html" target="_blank">
+      <div class="card-banner">
+        <span class="card-badge">Propuesta 3</span>
+        <span class="card-number">03</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Catálogo — Editorial Granate</div>
+        <p class="card-desc">Diseño editorial con tipografía Garamond. Paleta pergamino y granate. Estilo clásico y sofisticado.</p>
+        <div class="card-cta">
+          Ver catálogo
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </a>
+
+    <a class="card card-4" href="ZIROBA — Catálogo 2026.pdf" target="_blank">
+      <div class="card-banner">
+        <span class="card-badge">Propuesta 4</span>
+        <span class="card-number">04</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Catálogo — Tech Azul</div>
+        <p class="card-desc">Diseño contemporáneo con tipografía Archivo Black. Paleta azul, cian y magenta. Estilo bold y tecnológico.</p>
+        <div class="card-cta">
+          Ver catálogo
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </a>
+
+  </div>
+
+  <footer>
+    ZIROBA México · Selecciona una propuesta para revisarla
+  </footer>
+
+</body>
+</html>
